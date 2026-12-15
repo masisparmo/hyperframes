@@ -73,6 +73,7 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | Platform, aspect ratio, safe area, length, a second shape | `references/output-format.md` |
 | A named or numbered animation style; a video type (promo, tutorial, FAQ, …) | `references/style-catalog.md` |
 | Another video's style on a new topic, or its content | `references/video-reference.md`, `references/look.md` |
+| Voiceover by hand in Google AI Studio, or no Gemini key (required, also when asked to be brief) | `/media-use`, `audio/references/manual-vo.md` |
 | Node.js, FFmpeg or Chrome missing; a blocked CDN | `references/setup.md` |
 | Launch, promo, feature | `references/types/launch.md` |
 | Explainer, tutorial | `references/types/explainer.md` |
