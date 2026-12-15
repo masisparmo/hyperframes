@@ -2,11 +2,11 @@
 
 Contoh geraknya: http://styleanimasi.isparmo.com. Pengguna menyebut nomor atau nama, misalnya `style-gallery no. 36 (papan-tulis)`. Nomor yang menentukan.
 
-Resep di bawah dipakai untuk warna, huruf, bentuk, dan gerak. Adegan digambar dengan fungsi di `scenes.md`, jadi style bertanda **mendekati** tampil lebih sederhana daripada di galeri: katakan itu saat style tersebut dipilih. Huruf diambil dari Google Fonts; bila tidak ada di sana, pakai yang paling mirip.
+Resep di bawah dipakai untuk warna, huruf, bentuk, dan gerak. Adegan digambar dengan fungsi di `scenes.md`, jadi style bertanda **mendekati** tampil lebih sederhana daripada di galeri: katakan itu saat style tersebut dipilih. Yang punya **contoh** sudah dibandingkan dengan galeri dan memakai alat di `tools.md`. Huruf diambil dari Google Fonts; bila tidak ada di sana, pakai yang paling mirip.
 
-Tidak tersedia di Gemini: 12 stick-figure, 13 kartun-3d, 15 map-route, 16 breakdown, 18 low-poly, 19 dunia-balok, 20 vektor-antariksa, 21 pohon-garis. Tawarkan yang terdekat, misalnya 22, 23, atau 47.
+Tidak tersedia di Gemini: 13 kartun-3d, 16 breakdown, 18 low-poly, 19 dunia-balok, 20 vektor-antariksa, 21 pohon-garis. Tawarkan yang terdekat: untuk kartun-3d tawarkan 12 atau 22, untuk vektor-antariksa 47, untuk pohon-garis 14.
 
-## 1. product-launch (mendekati)
+## 1. product-launch (cocok, contoh: `examples/01-product-launch.js`)
 Showcase produk: badge berdenyut, judul besar, kartu fitur beranimasi, dan tombol ajakan. Cocok untuk peluncuran produk dan promosi.
 - Latar: near-black #08090F with one wide warm radial glow behind the product · Warna: ink #FFFFFF, soft #8B8F99, one accent (sample: orange #E07A0C) taken from the product
 - Huruf: Inter 800, title 120 px tight (-3%), labels 34 px spaced capitals
@@ -14,7 +14,7 @@ Showcase produk: badge berdenyut, judul besar, kartu fitur beranimasi, dan tombo
 - Gerak: badge pulses once, title rises 40 px in 0.5 s, rows 0.12 s apart, button last with one soft press
 - Hindari: three empty dark rows on a screen: fill the frame with the product; more than one accent
 
-## 2. collage-explainer (mendekati)
+## 2. collage-explainer (cocok, contoh: `examples/02-collage-explainer.js`)
 Kolase kartu bergaya kertas yang muncul bergantian. Cocok untuk ringkasan berita, rangkuman materi, dan ikhtisar.
 - Latar: warm paper #F3EEE5 with a faint dot pattern · Warna: ink #1B1714, cards #FFFDF8, accent orange #EA580C
 - Huruf: Inter 800 title 110 px; card title 46 px, body 34 px
@@ -62,7 +62,7 @@ Trailer sinematik: bar letterbox, kilau cahaya, dan judul dramatis. Cocok untuk 
 - Gerak: slow 4% push-in, flare sweeps once across the title, cuts to black between lines
 - Hindari: more than 6 words on screen; constant glow
 
-## 8. social-card (mendekati)
+## 8. social-card (cocok, contoh: `examples/08-social-card.js`)
 Kartu kutipan ala postingan medsos: avatar, handle, kalimat kunci disorot. Cocok untuk kutipan viral dan opini singkat.
 - Latar: ink blue #0C1217 · Warna: card #15202B with 1 px line #26323E, ink #FFFFFF, highlight blue #1D9BF0 at 25%
 - Huruf: Inter 500 quote 58 px; name 700 38 px; handle 30 px
@@ -70,7 +70,7 @@ Kartu kutipan ala postingan medsos: avatar, handle, kalimat kunci disorot. Cocok
 - Gerak: card rises and settles, highlight sweeps over the key words as they are spoken
 - Hindari: inventing a quote or a person; copying a platform's logo; made-up like counts
 
-## 9. saas-demo (mendekati)
+## 9. saas-demo (cocok, contoh: `examples/09-saas-demo.js`)
 Demo tampilan aplikasi: panel UI, kotak metrik, dan klik kursor. Cocok untuk memperkenalkan aplikasi atau layanan digital.
 - Latar: black #08080A · Warna: panel #141417, row #1E1E24, accent indigo #6366F1, ink #FFFFFF
 - Huruf: Inter 800 title 92 px; UI text 38 px
@@ -78,7 +78,7 @@ Demo tampilan aplikasi: panel UI, kotak metrik, dan klik kursor. Cocok untuk mem
 - Gerak: cursor travels on a curve, the row lights on click, the result changes, camera moves 15% closer to it
 - Hindari: a fake screen shown as the real product; text under 34 px
 
-## 10. slide-deck (mendekati)
+## 10. slide-deck (cocok, contoh: `examples/10-slide-deck.js`)
 Presentasi multi-slide dengan poin bullet, nomor halaman, dan progress bar. Cocok untuk pitch deck dan materi kelas.
 - Latar: white #F7FAFB · Warna: ink #0F172A, soft #475569, accent blue #2563EB
 - Huruf: Inter 800 title 104 px; points 46 px
@@ -86,13 +86,21 @@ Presentasi multi-slide dengan poin bullet, nomor halaman, dan progress bar. Coco
 - Gerak: slides push sideways 0.45 s, points come when spoken, progress moves evenly
 - Hindari: more than 4 points; reading the slide word for word
 
-## 11. article-short (mendekati)
+## 11. article-short (cocok, contoh: `examples/11-article-short.js`)
 Ringkasan artikel/URL: progress bar, hook pembuka, angka sorotan, dan kesimpulan. Cocok untuk merangkum tulisan atau riset.
 - Latar: violet-black #0B0A13 · Warna: ink #FFFFFF, soft #9A94AD, accent violet #8B5CF6, box #1B1530
 - Huruf: Inter 800 headline 100 px; figure 120 px; line 42 px
 - Bentuk: progress bar along the top edge, question headline, one boxed figure, one-line takeaway
 - Gerak: bar fills over the whole film, the figure counts up, takeaway fades in under it
 - Hindari: a figure without its source; copying the article's sentences
+
+## 12. stick-figure (cocok, contoh: `examples/12-stick-figure.js`)
+Kartun stickman di dunia cerah dengan transisi cepat dan efek suara. Cocok untuk explainer "bagaimana kalau" dan cerita lucu.
+- Latar: bright cartoon world with thick outlines (sample: ship deck, browns #C3844B, #A7412A) · Warna: white round heads, black limbs, one costume colour per person
+- Huruf: Poppins 800 caption 64 px white, 1 to 2 words, low in the frame
+- Bentuk: stick people with big heads and large eyes, expressive faces, a drawn set with depth
+- Gerak: constant camera motion, whip pans between shots, limbs swing with overlap, captions pop per word
+- Hindari: frozen poses; more than 3 characters in one film
 
 ## 14. minimalistic-graphics (cocok)
 Garis tipis hitam-putih: titik putih menaiki tangga, satu kalimat tenang. Cocok untuk motivasi dan pengembangan diri.
@@ -101,6 +109,14 @@ Garis tipis hitam-putih: titik putih menaiki tangga, satu kalimat tenang. Cocok 
 - Bentuk: outlined steps and one white dot, nothing else
 - Gerak: dot hops up the steps 0.5 s each; at the top an orbit draws around it and the line of text swaps
 - Hindari: colour, icons, capitals, a second sentence on screen
+
+## 15. map-route (cocok, contoh: `examples/15-map-route.js`)
+Peta kota 3D dengan rute yang tergambar sendiri, pin, ETA, dan kartu tujuan. Cocok untuk lokasi, rute, dan perjalanan.
+- Latar: white city model #FBFCFB, greys #D3D4D5 · Warna: route blue #2E7BF5, water #9FCAF3, parks #A9D79A, pin red #E5322D
+- Huruf: Inter 700 cards 38 px
+- Bentuk: tilted 3D city blocks, parks and a river, ETA card, destination card
+- Gerak: route draws itself while the camera follows, the ETA counts down, the pin drops with one bounce
+- Hindari: an invented street plan shown as a real city
 
 ## 17. graph (cocok)
 Grafik garis minimal yang tergambar sendiri sambil angka besar menghitung naik. Cocok untuk pertumbuhan dan pencapaian angka.
@@ -126,7 +142,7 @@ Gambar tangan bergaris cokelat dengan karakter stickman yang ekspresif. Cocok un
 - Gerak: lines wobble at 8 poses a second, the face swaps between 3 to 4 moods, objects shrink or pile up with the story
 - Hindari: perfectly straight lines; fills with gradients
 
-## 24. papercut (mendekati)
+## 24. papercut (cocok, contoh: `examples/24-papercut.js`)
 Lapisan kertas guntingan bertumpuk dengan bayangan. Terasa hangat, cocok untuk dongeng, budaya, dan satwa.
 - Latar: cream sky #FAE1C1 · Warna: layers #D76438, #8C3A43, #4A2A5E, #3A5B91, #597BB4, sun #F0A658
 - Huruf: Nunito 900 title 130 px #4A2A5E with a light paper shadow; sub 56 px
@@ -134,7 +150,7 @@ Lapisan kertas guntingan bertumpuk dengan bayangan. Terasa hangat, cocok untuk d
 - Gerak: parallax: nearer layers move faster, the figure glides through them, layers rise into place at the start
 - Hindari: outlines; gradients inside a layer; more than one figure per layer
 
-## 25. origami (mendekati)
+## 25. origami (cocok, contoh: `examples/25-origami.js`)
 Dunia dari kertas lipat bersegi dengan sisi terang-gelap. Tenang dan elegan, cocok untuk alam dan lingkungan.
 - Latar: pale green #E6EEE1 · Warna: greens #A5CB9C, #7CAF77, #4D8857, #2C5F3F, water #9AC4DA and #76ACC6, trunk #7A5A3C
 - Huruf: Nunito 900 title 88 px #2C5F3F; note 46 px
@@ -222,7 +238,7 @@ Ikon datar bergaris tebal dengan bayangan solid di kertas berpetak, satu warna u
 - Gerak: card pops in, the icon draws its main part, a tick lands at the end, a solid bar wipes to the next step
 - Hindari: a second accent colour; blurred shadows; icons of different line weight
 
-## 36. papan-tulis (cocok)
+## 36. papan-tulis (cocok, contoh: `examples/36-papan-tulis.js`)
 Spidol hitam di papan putih, gambar dan panah tergambar sendiri sesuai urutan penjelasan. Cocok untuk pelatihan, konsep, dan langkah demi langkah.
 - Latar: board white #FAFBF6 · Warna: marker black #1B1B1B, blue #2E7BD1, red #D6502F
 - Huruf: Patrick Hand 84 px
@@ -270,7 +286,7 @@ Goresan biru, kuning, dan teal di latar gelap: rumus tersusun sepotong demi sepo
 - Gerak: the figure draws, then each term of the formula flies out of its part and joins the line; numbers are put in after
 - Hindari: a formula that appears all at once; colours that change meaning
 
-## 42. kolase-dokumenter (mendekati)
+## 42. kolase-dokumenter (cocok, contoh: `examples/42-kolase-dokumenter.js`)
 Meja penuh potongan kertas, kliping, dan stabilo, kamera mendekat ke bukti. Cocok untuk isu terkini, sejarah, dan "kenapa ini terjadi".
 - Latar: cork brown #C8A778 with a light grain · Warna: paper #F3ECD7, ink #1C1913, marker red #C9203F, highlight #F8D13A
 - Huruf: Anton 70 px clipping headlines; Nunito 700 34 px notes
@@ -278,7 +294,7 @@ Meja penuh potongan kertas, kliping, dan stabilo, kamera mendekat ke bukti. Coco
 - Gerak: clippings land with a 3 degree turn, the camera moves closer to each piece of evidence, the circle draws, letters drop one by one
 - Hindari: real newspapers' names or layouts; clippings not marked as illustrations
 
-## 43. peta-perjalanan (mendekati)
+## 43. peta-perjalanan (cocok, contoh: `examples/43-peta-perjalanan.js`)
 Peta bergaya dengan rute yang tergambar, pin berdenyut, dan kamera terbang antar lokasi. Cocok untuk geografi, sebaran, dan perjalanan.
 - Latar: sea #CCE2E9 · Warna: land #EDE6CF with edge #B79C78, route #DD4A35, ink #22262B
 - Huruf: Nunito 900 title 96 px; places 56 px; info card 44 px
@@ -342,7 +358,7 @@ Halaman manga hitam-putih: panel miring, garis fokus, screentone, kata bunyi. Co
 - Gerak: panels snap in, focus lines jitter at 12 poses a second for half a second, the sound word hits with a 2-frame white flash at most
 - Hindari: colour; a known series' characters; small text in slanted boxes
 
-## 51. mockup-layar (mendekati)
+## 51. mockup-layar (cocok, contoh: `examples/51-mockup-layar.js`)
 Layar HP atau browser yang dipakai di depan penonton: jari mengetuk, teks terketik, pesan muncul, kamera mendekat ke bagian penting. Cocok untuk tutorial aplikasi dan AI, contoh prompt, dan promo aplikasi.
 - Latar: white-blue #F0F3F6 with a soft blue glow · Warna: phone #16171C, bubble and button #3B6CF2, screen #EEF1F4, ink #14161C
 - Huruf: Inter 800 title 76 px; chat text 40 px

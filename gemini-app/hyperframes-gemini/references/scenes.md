@@ -2,24 +2,28 @@
 
 ```js
 const VIDEO = {
-  title: "Judul file", w: 1080, h: 1920, fps: 30,
-  bg: "#FAFBF6", ink: "#1B1B1B", font: "Patrick Hand",
-  captions: true, transition: "slide",      // slide | fade | none
-  scenes: [ { vo: "teks VO persis", len: 6 /* opsional, hanya tanpa suara */, bg: "#...", draw() { ... } }, ... ]
+  title: "Judul file", w: 1080, h: 1920,
+  bg: "#FAFBF6", ink: "#1B1B1B", font: "Patrick Hand", fonts: ["Anton"],  // fonts: huruf tambahan, boleh tidak ada
+  captions: true,            // true | false | "pop" (1-2 kata besar, untuk stick-figure)
+  transition: "slide",       // slide | fade | zoom | whip | none
+  scenes: [ { vo: "teks VO persis", len: 6 /* opsional, hanya tanpa suara */, bg: "#...", captions: false, transition: "fade", draw() { ... } }, ... ]
 };
 ```
 
 `draw()` dipanggil untuk setiap frame dan menggambar seluruh adegan dari nol. Semua gerak berasal dari `p(a,b)`. Dilarang: `Math.random()`, `Date`, `setTimeout`, `requestAnimationFrame`, gambar atau file dari internet, dan variabel yang berubah di luar `draw()`.
 
-Font lain: ganti `font` dan nama keluarga di tag `<link>` Google Fonts (spasi menjadi `+`).
+Huruf dimuat sendiri dari Google Fonts menurut `font` dan `fonts`. Data yang dipakai beberapa adegan (misalnya titik rute) ditulis sebagai `const` di atas `const VIDEO`.
 
 ## Fungsi yang tersedia
 
 | Fungsi | Arti |
 | --- | --- |
-| `p(a,b,ease)` | kemajuan 0 sampai 1 antara bagian a dan b dari adegan (0 = awal, 1 = akhir); ease `"io"`, `"out"`, `"back"`, `"lin"` |
-| `text(isi,x,y,ukuran,k,{color,weight,align,mode,max})` | pusat di x,y; mode `write` (ditulis), `fade`, `pop`; membungkus baris pada lebar `max` |
-| `fit(isi,ukuran,max)` | ukuran yang membuat teks muat satu baris |
+| `p(a,b,ease)` | kemajuan 0 sampai 1 antara bagian a dan b dari adegan (0 = awal, 1 = akhir); ease `"io"`, `"out"`, `"back"`, `"lin"`. a boleh negatif: gerak sudah berjalan saat adegan mulai |
+| `P(a,b)` | seperti `p`, tetapi dihitung dari seluruh video; untuk progress bar |
+| `T`, `W`, `H` | detik sejak adegan mulai, lebar, tinggi; `T` untuk gerak yang terus berjalan (`Math.sin(T*2)`) |
+| `mix(a,b,k)`, `clamp(x)`, `rnd(n)` | nilai antara a dan b, batasi 0..1, acak yang tetap |
+| `text(isi,x,y,ukuran,k,{color,weight,align,mode,max})` | pusat di x,y; mode `write` (ditulis), `fade`, `pop`, `rise` (naik); membungkus baris pada lebar `max`. Opsi lain: `top:1` (y = tepi atas), `ls` (jarak huruf, -.03 untuk judul tebal), `lh`, `font`, `outline`. Mengembalikan tinggi blok |
+| `fit(isi,ukuran,max,tebal)` | ukuran yang membuat teks muat satu baris |
 | `count(dari,ke,k,desimal)` | angka berjalan, sebagai teks |
 | `line([[x,y],...],k,warna,tebal)` | garis yang tergambar |
 | `path(d,x,y,skala,k,warna,tebal,isi)` | jalur SVG apa pun yang tergambar; titik 0,0 jalur ada di x,y |
@@ -28,6 +32,9 @@ Font lain: ganti `font` dan nama keluarga di tag `<link>` Google Fonts (spasi me
 | `arrow(x1,y1,x2,y2,k,warna,tebal)` | panah |
 | `check(x,y,s,k,warna)`, `cross(x,y,s,k,warna)` | centang, silang |
 | `cup`, `person`, `heart`, `bulb` `(x,y,s,k,warna,isi,tebal)` | ikon, pusat di x,y |
+| `rr(x,y,w,h,sudut,isi,garis,tebal)`, `dot(x,y,r,warna)`, `poly(titik,isi,garis,tebal)` | bentuk langsung jadi, tanpa animasi gambar |
+| `at(x,y,()=>{...},putar,skala,alpha)` | gambar di sekitar titik 0,0 yang dipindah, diputar, diskalakan |
+| `glow(x,y,r,warna,kuat)`, `sky(atas,bawah)`, `fill(warna)`, `dots()` | latar |
 | `cam(zoom,cx,cy,()=>{...})` | kamera yang berpusat di cx,cy |
 | `g` | konteks canvas 2D, untuk bentuk lain; bungkus dengan `g.save()` dan `g.restore()` |
 
@@ -65,37 +72,4 @@ Ruang yang dipakai, hitung sebelum menaruh sesuatu di dekatnya:
 
 Sebelum memberikan file, periksa: tanda kurung lengkap, tidak ada tumpang tindih menurut angka di atas, semua `vo` sama dengan naskah, ejaan benar, angka cocok dengan sumber.
 
-## Contoh lengkap (papan-tulis, 30 detik)
-
-```js
-const VIDEO = {
-  title: "Kopi Hitam Tanpa Gula", w: 1080, h: 1920, fps: 30,
-  bg: "#FAFBF6", ink: "#1B1B1B", font: "Patrick Hand",
-  captions: true, transition: "slide",
-  scenes: [
-    { vo: "Kopi bisa bikin umur lebih panjang? Eits, tunggu dulu. Ternyata cara kamu meminumnya ikut berpengaruh.", draw() {
-        text("Kopi = umur panjang?", 540, 330, fit("Kopi = umur panjang?", 150), 1);
-        cup(540, 860, 420, p(.12,.5), "#1B1B1B", "#5a3a22");
-        arrow(250, 1150, 385, 1000, p(.6,.75), "#2E7BD1");
-        text("cara minumnya!", 400, 1230, 96, p(.7,.88), {color:"#2E7BD1"}); } },
-    { vo: "Peneliti Tufts University mempelajari data sekitar 46 ribu orang dewasa di Amerika. Minum kopi hitam, atau yang rendah gula dan lemak jenuh, dikaitkan dengan risiko kematian 14 persen lebih rendah dibanding tidak ngopi.", draw() {
-        for (let i = 0; i < 4; i++) person(240+i*200, 360, 180, p(.02+i*.04, .2+i*.04), "#1B1B1B", "#CFE3F7");
-        text("46 ribu orang", 540, 550, 110, p(.18,.3));
-        cup(270, 950, 270, p(.38,.55), "#1B1B1B", "#5a3a22");
-        arrow(470, 950, 570, 950, p(.55,.65), "#2E7BD1");
-        text("−" + count(0,14,p(.65,.8)) + "%", 800, 940, 200, p(.64,.66), {color:"#2E7BD1"});
-        text("risiko kematian lebih rendah", 540, 1210, 84, p(.78,.92)); } },
-    { vo: "Tapi kopi tinggi gula dan lemak jenuh? Kaitan itu tidak terlihat.", draw() {
-        text("gula + krimer", 540, 330, 130, p(.02,.2));
-        cup(540, 800, 380, p(.05,.4), "#1B1B1B", "#d9b98c");
-        cross(540, 800, 440, p(.55,.75), "#D6502F", 24);
-        text("kaitan tidak terlihat", 540, 1180, 110, p(.7,.9), {color:"#D6502F"}); } },
-    { vo: "Ingat, ini baru kaitan, bukan bukti sebab-akibat. Jadi kalau mau ngopi, kurangi gulanya dulu.", draw() {
-        text("kaitan ≠ sebab-akibat", 540, 330, fit("kaitan ≠ sebab-akibat", 130), p(0,.25));
-        cup(500, 800, 380, p(.25,.55), "#1B1B1B", "#5a3a22");
-        check(830, 950, 150, p(.6,.72));
-        text("kurangi gulanya", 540, 1170, 120, p(.68,.86), {color:"#2E9E5B"});
-        text("Sumber: Tufts University, 2025", 540, 1300, 46, p(.5,.6), {mode:"fade"}); } },
-  ]
-};
-```
+Contoh video lengkap 30 detik dengan empat adegan: `examples/36-papan-tulis.js`. Contoh lain di `examples/` masing-masing satu sampai tiga adegan.

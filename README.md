@@ -89,7 +89,7 @@ A lighter edition that needs no Node.js or FFmpeg: Gemini writes the script and 
 3. Ask for a video. After the script you get a voiceover guide and a file `video.html`.
 4. Open `video.html` in Chrome, choose your `.wav`, press **Buat MP4** (Make MP4).
 
-It has 43 of the 51 styles, simpler than in Claude, and caption timing is an estimate. The MP4 step has been tested in Chrome; the skill has not yet been tested inside Gemini. Source: [gemini-app](gemini-app).
+It has 45 of the 51 styles: 31 match the gallery well, 14 are simpler, and six (mostly 3D) are not available. Caption timing is an estimate. `video.html` needs an internet connection, because it loads the drawing engine from this repository. The MP4 step has been tested in Chrome; the skill has not yet been tested inside Gemini. Source: [gemini-app](gemini-app).
 
 </details>
 
@@ -207,7 +207,7 @@ Edisi yang lebih ringan, tanpa Node.js dan FFmpeg: Gemini menulis naskah dan ani
 3. Minta dibuatkan video. Setelah naskah disetujui, Anda mendapat panduan VO dan file `video.html`.
 4. Buka `video.html` di Chrome, pilih file `.wav`, lalu tekan **Buat MP4**.
 
-Tersedia 43 dari 51 style, tampilannya lebih sederhana daripada di Claude, dan waktu caption berupa perkiraan. Pembuatan MP4 sudah diuji di Chrome, tetapi skill ini belum diuji di dalam Gemini. Sumbernya: [gemini-app](gemini-app).
+Tersedia 45 dari 51 style: 31 cocok dengan galeri, 14 lebih sederhana, dan enam (kebanyakan 3D) tidak tersedia. Waktu caption berupa perkiraan. `video.html` butuh internet, karena mesin gambarnya dimuat dari repo ini. Pembuatan MP4 sudah diuji di Chrome, tetapi skill ini belum diuji di dalam Gemini. Sumbernya: [gemini-app](gemini-app).
 
 </details>
 

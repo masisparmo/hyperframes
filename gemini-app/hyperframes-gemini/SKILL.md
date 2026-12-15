@@ -1,6 +1,6 @@
 ---
 name: hyperframes-gemini
-description: Membuat video animasi pendek (Reels, TikTok, Shorts, YouTube) dari topik, artikel, atau dokumen, dengan konsep, naskah yang disetujui pengguna, VO Google AI Studio, 43 style, dan hasil MP4 lewat Chrome. Pakai saat pengguna minta video penjelasan, promo, animasi, atau menyebut "style-gallery no. 36". Makes short animated videos with script approval, AI Studio voiceover and MP4 export in the browser.
+description: Membuat video animasi pendek (Reels, TikTok, Shorts, YouTube) dari topik, artikel, atau dokumen, dengan konsep, naskah yang disetujui pengguna, VO Google AI Studio, 45 style, dan hasil MP4 lewat Chrome. Pakai saat pengguna minta video penjelasan, promo, animasi, atau menyebut "style-gallery no. 36". Makes short animated videos with script approval, AI Studio voiceover and MP4 export in the browser.
 ---
 
 # HyperFrames untuk Gemini
@@ -32,10 +32,13 @@ Jawab dalam bahasa pengguna, singkat, kecuali panduan VO yang harus lengkap.
 
 ## Membuat video.html
 
-Anda hanya menulis blok `const VIDEO = {...};`. Sisanya mesin yang sudah teruji di `assets/template.html`.
+Anda hanya menulis blok `const VIDEO = {...};`. Mesinnya sudah jadi dan dimuat sendiri.
 
-- **Bila Anda bisa menjalankan Python dan memberikan file:** simpan blok itu ke `scenes.js`, jalankan `python3 scripts/build.py scenes.js video.html`, lalu berikan `video.html`.
-- **Bila tidak:** buat `video.html` di Canvas. Salin `assets/template.html` seluruhnya dan ganti hanya blok di antara baris `ISI VIDEO` dan baris `MESIN`, serta nama font di tag `<link>`. Bagian mesin disalin persis: jangan diringkas, dirapikan, atau diberi "..." di tengahnya.
+1. Baca `references/scenes.md`.
+2. Bila style yang dipilih punya contoh di `examples/` (lihat `references/styles.md`), baca contoh itu dan ikuti caranya. Style tersebut memakai alat khusus di `references/tools.md`.
+3. Buat filenya:
+   - **Bisa menjalankan Python dan memberikan file:** simpan blok itu ke `scenes.js`, jalankan `python3 scripts/build.py scenes.js video.html`, lalu berikan `video.html`.
+   - **Tidak bisa:** buat `video.html` di Canvas dengan menyalin `assets/template.html` dan mengganti blok `const VIDEO`. Baris `<script src="...engine.js" ...>` disalin persis, termasuk alamatnya. Jangan menulis ulang mesinnya.
 
 Teks `vo` tiap adegan sama persis dengan naskah yang disetujui, karena dipakai untuk mencocokkan adegan dengan suara.
 
@@ -49,4 +52,4 @@ Revisi: ubah hanya adegan yang diminta, lalu berikan file yang utuh lagi.
 4. Klik **Putar** dan periksa. Bila pergantian adegan kurang pas, ubah angka detiknya.
 5. Klik **Buat MP4**. Videonya masuk ke folder Download.
 
-Ada yang salah: minta pengguna mengirim tangkapan layar dan menyebut adegan atau detiknya, lalu perbaiki.
+Halaman menampilkan "Kesalahan di adegan ...": minta pengguna mengirim pesan itu, lalu perbaiki adegannya. Masalah tampilan: minta pengguna mengirim tangkapan layar dan menyebut adegan atau detiknya, lalu perbaiki.
