@@ -64,7 +64,7 @@ Gemini TTS (`gemini-3.8-flash-tts`) is the default, Bahasa Indonesia included.
 <details>
 <summary><b>Claude Code and other AI apps</b></summary>
 
-The app must be able to run programs on your computer. The web chats of ChatGPT and Gemini cannot.
+The app must be able to run programs on your computer. The web chat of ChatGPT cannot. For the Gemini web app there is a separate edition, see the next section.
 
 | App | How to install |
 | --- | --- |
@@ -76,6 +76,20 @@ The app must be able to run programs on your computer. The web chats of ChatGPT 
 | **Cursor** | Copy this repository to `~/.cursor/plugins/local/hyperframes` |
 
 Only Claude has been tested. For the others the installation files are provided, and how strictly the approval steps are followed depends on the model.
+
+</details>
+
+<details>
+<summary><b>Gemini web app (gemini.google.com)</b></summary>
+
+A lighter edition that needs no Node.js or FFmpeg: Gemini writes the script and the animation, and Google Chrome on your computer makes the MP4.
+
+1. Download [hyperframes-gemini.zip](https://github.com/masisparmo/hyperframes/raw/main/gemini-app/hyperframes-gemini.zip).
+2. In Gemini: **Customize → Skills → Create → Upload**, choose the ZIP, then **Create**.
+3. Ask for a video. After the script you get a voiceover guide and a file `video.html`.
+4. Open `video.html` in Chrome, choose your `.wav`, press **Buat MP4** (Make MP4).
+
+It has 43 of the 51 styles, simpler than in Claude, and caption timing is an estimate. The MP4 step has been tested in Chrome; the skill has not yet been tested inside Gemini. Source: [gemini-app](gemini-app).
 
 </details>
 
@@ -168,7 +182,7 @@ Gemini TTS (`gemini-3.8-flash-tts`) menjadi suara utama, termasuk untuk bahasa I
 <details>
 <summary><b>Claude Code dan aplikasi AI lain</b></summary>
 
-Aplikasinya harus bisa menjalankan program di komputer Anda. Chat web ChatGPT dan Gemini tidak bisa.
+Aplikasinya harus bisa menjalankan program di komputer Anda. Chat web ChatGPT tidak bisa. Untuk Gemini versi web ada edisi tersendiri, lihat bagian berikutnya.
 
 | Aplikasi | Cara memasang |
 | --- | --- |
@@ -180,6 +194,20 @@ Aplikasinya harus bisa menjalankan program di komputer Anda. Chat web ChatGPT da
 | **Cursor** | Salin repo ini ke `~/.cursor/plugins/local/hyperframes` |
 
 Baru Claude yang sudah diuji. Untuk aplikasi lain, file pemasangannya sudah disediakan, dan kepatuhan pada tahap persetujuan bergantung pada modelnya.
+
+</details>
+
+<details>
+<summary><b>Gemini versi web (gemini.google.com)</b></summary>
+
+Edisi yang lebih ringan, tanpa Node.js dan FFmpeg: Gemini menulis naskah dan animasinya, lalu Google Chrome di komputer Anda membuat MP4-nya.
+
+1. Unduh [hyperframes-gemini.zip](https://github.com/masisparmo/hyperframes/raw/main/gemini-app/hyperframes-gemini.zip).
+2. Di Gemini: **Customize → Skills → Create → Upload**, pilih ZIP-nya, lalu **Create**.
+3. Minta dibuatkan video. Setelah naskah disetujui, Anda mendapat panduan VO dan file `video.html`.
+4. Buka `video.html` di Chrome, pilih file `.wav`, lalu tekan **Buat MP4**.
+
+Tersedia 43 dari 51 style, tampilannya lebih sederhana daripada di Claude, dan waktu caption berupa perkiraan. Pembuatan MP4 sudah diuji di Chrome, tetapi skill ini belum diuji di dalam Gemini. Sumbernya: [gemini-app](gemini-app).
 
 </details>
 

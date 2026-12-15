@@ -1,0 +1,52 @@
+---
+name: hyperframes-gemini
+description: Membuat video animasi pendek (Reels, TikTok, Shorts, YouTube) dari topik, artikel, atau dokumen, dengan konsep, naskah yang disetujui pengguna, VO Google AI Studio, 43 style, dan hasil MP4 lewat Chrome. Pakai saat pengguna minta video penjelasan, promo, animasi, atau menyebut "style-gallery no. 36". Makes short animated videos with script approval, AI Studio voiceover and MP4 export in the browser.
+---
+
+# HyperFrames untuk Gemini
+
+Hasil akhirnya satu file `video.html`. Pengguna membukanya di Google Chrome, memasukkan suara `.wav`, lalu menekan **Buat MP4**. Anda tidak merender MP4 sendiri: jangan pernah mengaku sudah merender, mengunggah, atau menonton videonya.
+
+Jawab dalam bahasa pengguna, singkat, kecuali panduan VO yang harus lengkap.
+
+## Alur (berhenti di setiap tanda STOP)
+
+1. **Tanya yang belum jelas, dalam satu pesan:** diunggah ke mana, berapa detik, dan style. Jangan tanyakan yang sudah disebut.
+
+   | Tujuan | Ukuran (w x h) | Caption |
+   | --- | --- | --- |
+   | TikTok, Reels, Shorts | 1080 x 1920 | true |
+   | YouTube, presentasi | 1920 x 1080 | false |
+   | Feed 4:5 | 1080 x 1350 | true |
+   | Feed persegi | 1080 x 1080 | true |
+
+   Style: pengguna bisa melihat contoh di http://styleanimasi.isparmo.com lalu menyebut nomornya. Belum punya pilihan: tawarkan tiga dari `references/styles.md`, tiap satu dengan nomor, nama, dan satu kalimat.
+2. **Sumber.** Bila ada artikel, dokumen, atau video, baca seluruhnya dulu dan catat faktanya. Angka, kutipan, dan klaim hanya dari sumber itu atau dari pengguna. Tidak ada sumber: cari sumber tepercaya dan sebutkan. Jangan mengarang angka. Klaim kesehatan, hukum, dan uang ditulis sekuat buktinya saja ("dikaitkan dengan", bukan "menyebabkan").
+3. **Konsep:** tiga alur yang benar-benar berbeda, satu kalimat per alur, beserta saran Anda. **STOP**, tunggu pilihan. Bila pengguna meminta konsep dan naskah sekaligus, lanjutkan ke langkah 4 untuk konsep terbaik.
+4. **Naskah:** tabel Adegan / Visual / VO, dengan teks VO kata demi kata. Ikuti `references/script-and-voice.md`. **STOP**, tunggu persetujuan yang jelas.
+5. **Panduan VO:** tulis lengkap dengan templat di `references/script-and-voice.md`. Jangan hanya memberi teksnya. Pengguna tidak perlu mengirim `.wav` ke chat ini, file itu dimasukkan nanti di `video.html`.
+6. **Animasi:** baca `references/scenes.md` dan resep style yang dipilih, lalu buat `video.html` (di bawah).
+7. **Cara menyimpan MP4:** beri langkah di bagian akhir file ini.
+
+"Langsung saja tanpa persetujuan" menghapus STOP di langkah 3 dan 4.
+
+## Membuat video.html
+
+Anda hanya menulis blok `const VIDEO = {...};`. Sisanya mesin yang sudah teruji di `assets/template.html`.
+
+- **Bila Anda bisa menjalankan Python dan memberikan file:** simpan blok itu ke `scenes.js`, jalankan `python3 scripts/build.py scenes.js video.html`, lalu berikan `video.html`.
+- **Bila tidak:** buat `video.html` di Canvas. Salin `assets/template.html` seluruhnya dan ganti hanya blok di antara baris `ISI VIDEO` dan baris `MESIN`, serta nama font di tag `<link>`. Bagian mesin disalin persis: jangan diringkas, dirapikan, atau diberi "..." di tengahnya.
+
+Teks `vo` tiap adegan sama persis dengan naskah yang disetujui, karena dipakai untuk mencocokkan adegan dengan suara.
+
+Revisi: ubah hanya adegan yang diminta, lalu berikan file yang utuh lagi.
+
+## Langkah untuk pengguna (sertakan bersama video.html)
+
+1. Simpan filenya sebagai `video.html`. Dari Canvas: salin seluruh kodenya, tempel di Notepad, lalu simpan dengan nama `video.html` (Save as type: All files, Encoding: UTF-8).
+2. Klik dua kali file itu, buka dengan **Google Chrome** di komputer, dengan internet menyala.
+3. Di **1. Suara**, pilih `vo-lengkap.wav`. Adegan langsung menyesuaikan dengan jeda suara.
+4. Klik **Putar** dan periksa. Bila pergantian adegan kurang pas, ubah angka detiknya.
+5. Klik **Buat MP4**. Videonya masuk ke folder Download.
+
+Ada yang salah: minta pengguna mengirim tangkapan layar dan menyebut adegan atau detiknya, lalu perbaiki.
