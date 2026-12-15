@@ -13,7 +13,7 @@ HyperFrames renders HTML to video by seeking a paused timeline frame by frame, s
 
 `index.html` is the root composition: it declares the video's variables and mounts one scene per sub-composition from `compositions/`. Media and fonts live in `assets/`. A new project: `npx hyperframes init <dir> --skip-skills --skill=hyperframes`. A website as the subject: `npx hyperframes capture <url> --json`.
 
-Build what was asked: no voiceover or captions and no new aspect ratio unless the request or the source calls for them; a film over ~15 s that tells something gets music and sound on its visible actions unless the person asked for silence (`references/sound.md`). A new video is 1920×1080 at 30 fps. A question, a hold or a loose idea gets an answer or a proposal, not an edit. Before hand-writing a named effect, transition, caption style, chart or card, search the registry (`/hyperframes-registry`). Any media (a presenter or avatar, footage, voice, music): `/media-use`, which says when HeyGen is needed and what is free. Show real things from their source (the product's screens, the brand's logo, a real place's imagery); draw only what has none.
+Build what was asked: no voiceover or captions and no new aspect ratio unless the request or the source calls for them; a film over ~15 s that tells something gets music and sound on its visible actions unless the person asked for silence (`references/sound.md`). A new video's shape follows where it will be posted: ask when the request does not say (`references/output-format.md`); 30 fps. A question, a hold or a loose idea gets an answer or a proposal, not an edit. Before hand-writing a named effect, transition, caption style, chart or card, search the registry (`/hyperframes-registry`). Any media (a presenter or avatar, footage, voice, music): `/media-use`, which says when HeyGen is needed and what is free. Show real things from their source (the product's screens, the brand's logo, a real place's imagery); draw only what has none.
 
 ## Contract
 
@@ -46,6 +46,7 @@ Studio edits the tags you write.
 
 - An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
 - **First video in a session:** the setup check (`references/setup.md`), so a missing FFmpeg shows up now and not at the render.
+- **Where it goes:** a new video whose platform or ratio is not given gets one opening question, platform and length together, before the concept (`references/output-format.md`). TikTok, Reels and Shorts are 1080×1920, YouTube video 1920×1080.
 - **The look:** with no brand, `DESIGN.md` or reference video, offer three styles from the catalogue of 51 with the gallery link, together with the storylines (`references/style-catalog.md`). A style named or numbered by the person ("style-gallery no. 24 (papercut)") is looked up there.
 - **A video as reference** (a file or a link): settle whether it is a style guide, a source of content, or both, then `references/video-reference.md`: `STYLE.md` for style, `SOURCE.md` for content. Style means its grammar on the person's own topic, never a copy.
 - **Made from a source** (an article or link, PDF, Word, PowerPoint, Excel, text, Markdown, a YouTube video; one or several): read all of it first and write `SOURCE.md` (`references/sources.md`), before the concept. Never plan from the title, a search snippet or memory.
@@ -69,6 +70,7 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | --- | --- |
 | A video to copy or remake frame for frame | `/reverse-any-video` |
 | An episode in a proven style | `/style-sampling` |
+| Platform, aspect ratio, safe area, length, a second shape | `references/output-format.md` |
 | A named or numbered animation style; a video type (promo, tutorial, FAQ, …) | `references/style-catalog.md` |
 | Another video's style on a new topic, or its content | `references/video-reference.md`, `references/look.md` |
 | Node.js, FFmpeg or Chrome missing; a blocked CDN | `references/setup.md` |

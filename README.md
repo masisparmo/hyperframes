@@ -87,11 +87,12 @@ Ask in your own words, in any language:
 
 #### How a video is made
 
-1. **Source or reference**, if you gave one, is read and written down.
-2. **Concept:** three storylines and three styles. You pick.
-3. **Script:** scene by scene, with the exact spoken words. You approve or change it.
-4. **Voiceover**, then animation timed to it.
-5. **Preview.** You approve, then the MP4 is rendered.
+1. **Platform and length.** Claude asks where you will post it: TikTok, Reels, Shorts, YouTube, a feed or a presentation. That sets the aspect ratio and the safe area.
+2. **Source or reference**, if you gave one, is read and written down.
+3. **Concept:** three storylines and three styles. You pick.
+4. **Script:** scene by scene, with the exact spoken words. You approve or change it.
+5. **Voiceover**, then animation timed to it.
+6. **Preview.** You approve, then the MP4 is rendered.
 
 Say "go straight through, no approval" to skip the stops.
 
@@ -217,11 +218,12 @@ Minta dengan kalimat Anda sendiri:
 
 #### Alur pembuatan video
 
-1. **Sumber atau video acuan**, kalau ada, dibaca dan dirangkum.
-2. **Konsep:** tiga alur cerita dan tiga style. Anda memilih.
-3. **Naskah:** per adegan, dengan kalimat persis yang akan dibacakan. Anda menyetujui atau merevisi.
-4. **VO**, lalu animasi yang mengikuti suaranya.
-5. **Preview.** Setelah Anda setuju, MP4 dirender.
+1. **Tujuan dan durasi.** Claude menanyakan videonya mau diunggah ke mana: TikTok, Reels, Shorts, YouTube, feed, atau presentasi. Jawabannya menentukan rasio dan area aman teks.
+2. **Sumber atau video acuan**, kalau ada, dibaca dan dirangkum.
+3. **Konsep:** tiga alur cerita dan tiga style. Anda memilih.
+4. **Naskah:** per adegan, dengan kalimat persis yang akan dibacakan. Anda menyetujui atau merevisi.
+5. **VO**, lalu animasi yang mengikuti suaranya.
+6. **Preview.** Setelah Anda setuju, MP4 dirender.
 
 Katakan "langsung buat saja, tanpa persetujuan" kalau ingin melewati tahap berhenti.
 

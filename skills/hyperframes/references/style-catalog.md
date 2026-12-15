@@ -21,7 +21,7 @@ The video type gives the script its order and shares (`script-approval.md`); `st
 ## Using a recipe
 
 - Write it to `STYLE.md` (`video-reference.md` §3) with **Dasar** `katalog no. <n>`, then change what the topic or brand needs: usually the accent, sometimes the ground. Then `SPEC.md`.
-- Sizes are for a 1080-wide vertical frame. For 1920×1080 keep title sizes and lay the scene out wide, not a vertical column in the middle.
+- The samples are 9:16, but any style works in any shape: the platform decides (`output-format.md`). Sizes are for a 1080-wide vertical frame. For 1920×1080 keep title sizes and lay the scene out wide, not a vertical column in the middle.
 - **Fill the frame.** The gallery samples of styles 1 to 11 are small text blocks in the middle of an empty screen: take their palette and manner, not that layout. The subject takes at least half of the frame height, and no text is under 34 px.
 - Titles sit on a quiet area, never across trees, blocks or a moving object. Captions keep clear of the app's buttons (`types/vertical.md`).
 - "12 poses a second" means stepped motion: `ease: "steps(n)"`, or round the time before drawing.

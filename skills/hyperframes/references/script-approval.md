@@ -2,7 +2,7 @@
 
 Every video with a voiceover, short ones included, stops here once. A new voice take costs quota and moves every timing after it, so the words are settled while they are still text.
 
-Order: source, if any (`sources.md`) → concept (`story.md`) → **script, stop** → voice (`/media-use`) → `SPEC.md`, scenes and motion → checks → preview, stop → render.
+Order: platform and length (`output-format.md`) → source, if any (`sources.md`) → concept (`story.md`) → **script, stop** → voice (`/media-use`) → `SPEC.md`, scenes and motion → checks → preview, stop → render.
 
 ## Write `SCRIPT.md`
 
@@ -12,7 +12,7 @@ At the project root, in the person's language. A header, then one row per scene:
 # Naskah: <title>
 
 Status: DRAFT
-Durasi: ±<seconds> dtk (<n> kata) · Format: <W>x<H> · Bahasa: <lang>
+Tujuan: <platform> · Format: <W>x<H> · Durasi: ±<seconds> dtk (<n> kata) · Bahasa: <lang>
 Suara: <provider, model, voice> · Gaya: <delivery in one line>
 Pesan utama: <the one thing to remember>
 
