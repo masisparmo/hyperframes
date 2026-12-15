@@ -5,7 +5,7 @@ Sound is half of how a film feels, and the viewer notices a silent one before an
 ## 1. The default
 
 - **A film over about 15 s that tells something** (launch, explainer, recap, PR video) gets a music bed and sounds on its visible actions, unless the person asked for silence or it is made to play muted (a looping background, a feed that autoplays without sound: then the type and the pictures carry it alone).
-- **A voiceover** only when the request or the source calls for one (`SKILL.md`).
+- **A voiceover** only when the request or the source calls for one (`SKILL.md`), and voiced only after the person approved its script (`script-approval.md`).
 - **Each storyline says its sound** in one line (`story.md` §2): the bed's feel and tempo, the one moment the music changes, which actions get effects, or silence and why.
 - **Short pieces** (a title card, a sting under 10 s, captions or overlays on footage that has its own sound) follow the request and the footage.
 

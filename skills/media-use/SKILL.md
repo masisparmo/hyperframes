@@ -31,6 +31,8 @@ It prints one line, `resolved <id> → <path> (<type>, <metadata>)`. List reusab
 | Cutouts | | Video: `--type cutout` | `npx hyperframes remove-background` |
 | Grades, LUTs, looks | `npx hyperframes media-treatment` | | |
 
+**Script approved first.** For a video's voiceover, generate no voice until `SCRIPT.md` is approved by the person (`../hyperframes/references/script-approval.md`, which names the exceptions); the lines sent to the voice are its VO column, word for word.
+
 **Voiceover uses Gemini TTS first.** Unless the person names another voice provider, make every voiceover with `audio/scripts/audio.mjs` and `"provider": "gemini"`, `"tts_model": "gemini-3.8-flash-tts"`; not `media-use resolve --type voice`, `media-use generate` or `hyperframes tts`. It needs no HeyGen sign-in. Set `lang` to the script's language (`"id"` for Bahasa Indonesia): it drives the word timings for captions. Keep one `voice` for the whole video and put delivery in `style`. No key found: ask the person to put `GEMINI_API_KEY=...` in the project's `.env` or the environment (from https://aistudio.google.com/apikey), never in the chat, and wait; don't switch provider on your own. Full request: `audio/references/tts.md`, "Gemini narration".
 
 **Sign in.** This does not apply to a Gemini voiceover. Every time a request needs a HeyGen model or the catalog, run `npx hyperframes auth status` first. Not signed in: tell the person in one line that sign-in is free and gives the music catalog, asset search and 3 min of Voice Turbo a month on the Free plan, ask them to type an exclamation mark and `npx hyperframes auth login` in the prompt, and wait until they say it is done. Use local tools only when the person asks, not as a fallback.

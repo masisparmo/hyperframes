@@ -62,6 +62,8 @@ StoryboardManifest {
 
 ## `SCRIPT.md` (out of scope here)
 
+Its shape and the approval stop are in [script-approval.md](script-approval.md).
+
 Optional, free-form, **not parsed into the manifest** — the locked-narration file that drives TTS, absent for videos with no narration/TTS. The per-frame `voiceover` above is the storyboard's own narration guide.
 
 ## Example

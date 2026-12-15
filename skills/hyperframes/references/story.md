@@ -22,12 +22,12 @@ Write three. They are three different films, not three titles on one film: each 
 - its look in one line: ground, type, the one material or treatment, taken from the subject or the brand (`look.md`);
 - its sound in one line (`sound.md` §1).
 
-The storylines are words: build nothing for any of them before one is picked. Pick a storyline for its story: the one a stranger would follow and remember, with people or a situation they know, ahead of the most striking picture. Picking a storyline picks its look and its sound. Then write the picked one as `SPEC.md`.
+The storylines are words: build nothing for any of them before one is picked. Pick a storyline for its story: the one a stranger would follow and remember, with people or a situation they know, ahead of the most striking picture. Picking a storyline picks its look and its sound. With a voiceover, write its script next and stop for approval (`script-approval.md`). Then write the picked one as `SPEC.md`.
 
 Put your recommendation first, with the reason in one clause, and save all three in the project as `STORYLINES.md` so a later turn can switch.
 
 - **The person is there to answer:** show the three and stop once until they pick. A mix ("A's opening with C's middle") is one storyline. Ask nothing else unless only they can answer it (real screens you cannot capture, narrated or music only). State everything else in one assumption line: the length as a range, the aspect, music or voice, and every paid item (a HeyGen voice, an avatar, catalog music) with the free option beside it.
-- **They asked for the file or for no stops:** take your recommendation, build it, and name the other two in one line each in your reply.
+- **They asked for the file or for no stops:** take your recommendation, build it, and name the other two in one line each in your reply. With a voiceover, only a clear "no stops" also skips the script stop (`script-approval.md`).
 - With a storyboard (`storyboard.md`), the picked storyline becomes the board's frames.
 
 | Device                        | What the viewer sees                                                                    |

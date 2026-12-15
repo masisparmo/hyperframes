@@ -1,0 +1,47 @@
+# Script approval — the person approves the words before any voice is made
+
+Every video with a voiceover, short ones included, stops here once. A new voice take costs quota and moves every timing after it, so the words are settled while they are still text.
+
+Order: concept (`story.md`) → **script, stop** → voice (`/media-use`) → `SPEC.md`, scenes and motion → checks → preview, stop → render.
+
+## Write `SCRIPT.md`
+
+At the project root, in the person's language. A header, then one row per scene:
+
+```markdown
+# Naskah: <title>
+
+Status: DRAFT
+Durasi: ±<seconds> dtk (<n> kata) · Format: <W>x<H> · Bahasa: <lang>
+Suara: <provider, model, voice> · Gaya: <delivery in one line>
+Pesan utama: <the one thing to remember>
+
+| # | Waktu | VO (dibacakan persis) | Teks di layar | Visual | Musik / efek |
+| - | ----- | --------------------- | ------------- | ------ | ------------ |
+| 1 | 0–4 dtk | … | … | … | … |
+```
+
+- The VO column holds the exact words the voice will read and nothing else: no directions, with numbers, abbreviations and foreign names spelled the way they should sound.
+- Time it from the word count, about 2.2 words a second (`film.md`), and call it an estimate; the real take sets the final timing.
+- Text on screen is short and does not repeat the VO sentence word for word.
+- Mark any fact, number or name the person did not give and you could not trace to a source with `[cek]`, and list these under the table.
+
+## Stop
+
+Show the whole script in your reply, not only a link to the file, and ask once: approve it, or say what to change. Then end the turn. Until they approve: no voice, no music or other paid media, no scenes, no animation.
+
+- **Approval** is the person's own clear yes to this script ("setuju", "oke lanjut", "approve"). Picking a storyline is not approval of a script that was not written yet; nor is silence, or a question.
+- **Notes:** change only what they named, show the changed rows, and stop again.
+- **Approved:** set `Status: APPROVED <date>` in `SCRIPT.md`. Copy the VO column word for word into `audio_request.json`, one line per scene.
+- **After approval** the words are locked. If a take runs long or a word is misread, propose the new wording and get a yes before voicing it. A pronunciation respelling that sounds the same needs no new yes.
+
+When the concept step also applies, it keeps its own stop. Do not merge the two unless the person asks for both at once.
+
+## When not to stop
+
+- The person said in this conversation to go straight through ("langsung buat saja", "tanpa persetujuan", "no stops"). Asking for "the file" or "the MP4" alone is not that. Still write `SCRIPT.md`, with `Status: AUTO`, and show the script in the final reply.
+- They asked only for a voice clip and gave its exact words: voice them as given.
+- An edit that leaves the spoken words unchanged.
+- `/style-sampling`, whose first stop (the storyboard) already shows the script before any voice.
+
+A script the person wrote is used verbatim: still show the scene table and stop, and offer wording changes as suggestions only.
