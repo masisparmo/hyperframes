@@ -45,7 +45,7 @@ export function untar(buf, wanted) {
   return found;
 }
 
-function npmPack(spec) {
+export function npmPack(spec) {
   const dir = mkdtempSync(join(tmpdir(), "local-libs-"));
   try {
     const args = ["pack", spec, "--silent", "--ignore-scripts", "--pack-destination", dir];

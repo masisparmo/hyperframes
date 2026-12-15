@@ -12,4 +12,6 @@ Local change: a reference video is read as a style guide (`STYLE.md`), as conten
 
 Local change: `skills/hyperframes/references/setup.md` checks Node.js, FFmpeg and Chrome first, and `scripts/local-libs.mjs` keeps GSAP and other libraries inside the project.
 
+Local change: a catalogue of 51 animation styles and 14 video types (`skills/hyperframes/references/style-catalog.md`, `assets/style-catalog.json`), measured from the sample videos at http://styleanimasi.isparmo.com by masisparmo.
+
 Rendering needs Node.js 22.19+ and FFmpeg.

@@ -46,6 +46,7 @@ Studio edits the tags you write.
 
 - An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
 - **First video in a session:** the setup check (`references/setup.md`), so a missing FFmpeg shows up now and not at the render.
+- **The look:** with no brand, `DESIGN.md` or reference video, offer three styles from the catalogue of 51 with the gallery link, together with the storylines (`references/style-catalog.md`). A style named or numbered by the person (also from a `/vimo-maker` prompt) is looked up there.
 - **A video as reference** (a file or a link): settle whether it is a style guide, a source of content, or both, then `references/video-reference.md`: `STYLE.md` for style, `SOURCE.md` for content. Style means its grammar on the person's own topic, never a copy.
 - **Made from a source** (an article or link, PDF, Word, PowerPoint, Excel, text, Markdown, a YouTube video; one or several): read all of it first and write `SOURCE.md` (`references/sources.md`), before the concept. Never plan from the title, a search snippet or memory.
 - A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then, with a voiceover, the script stop below. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
@@ -68,6 +69,7 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | --- | --- |
 | A video to copy or remake frame for frame | `/reverse-any-video` |
 | An episode in a proven style | `/style-sampling` |
+| A named or numbered animation style; a video type (promo, tutorial, FAQ, …) | `references/style-catalog.md` |
 | Another video's style on a new topic, or its content | `references/video-reference.md`, `references/look.md` |
 | Node.js, FFmpeg or Chrome missing; a blocked CDN | `references/setup.md` |
 | Launch, promo, feature | `references/types/launch.md` |

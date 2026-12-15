@@ -21,6 +21,7 @@ Pesan utama: <the one thing to remember>
 | 1 | 0–4 dtk | … | … | … | … | F1 |
 ```
 
+- The order and shares of the scenes come from the video type: `node "<SKILLS>/hyperframes/scripts/style.mjs" --type <name>` (`style-catalog.md`).
 - The VO column holds the exact words the voice will read and nothing else: no directions, with numbers, abbreviations and foreign names spelled the way they should sound.
 - Time it from the word count, about 2.2 words a second (`film.md`), and call it an estimate; the real take sets the final timing.
 - **Sumber** holds the fact numbers from `SOURCE.md` that the row relies on (`F1, F3`), or `–` for a row that claims nothing. Drop the column when the video has no source.

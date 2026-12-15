@@ -1,0 +1,1462 @@
+{
+ "gallery": "http://styleanimasi.isparmo.com",
+ "styles": [
+  {
+   "no": 1,
+   "name": "product-launch",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Showcase produk: badge berdenyut, judul besar, kartu fitur beranimasi, dan tombol ajakan. Cocok untuk peluncuran produk dan promosi.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "near-black #08090F with one wide warm radial glow behind the product",
+    "colours": "ink #FFFFFF, soft #8B8F99, one accent (sample: orange #E07A0C) taken from the product",
+    "type": "Inter 800, title 120 px tight (-3%), labels 34 px spaced capitals",
+    "look": "badge pill over the title, one-line promise, 3 glass feature rows (6% white, 1 px line, dot in the accent), one solid pill button",
+    "motion": "badge pulses once, title rises 40 px in 0.5 s, rows 0.12 s apart, button last with one soft press",
+    "make": "HTML + GSAP; put the person's real product picture in the glow",
+    "avoid": "three empty dark rows on a screen: fill the frame with the product; more than one accent"
+   }
+  },
+  {
+   "no": 2,
+   "name": "collage-explainer",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Kolase kartu bergaya kertas yang muncul bergantian. Cocok untuk ringkasan berita, rangkuman materi, dan ikhtisar.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "warm paper #F3EEE5 with a faint dot pattern",
+    "colours": "ink #1B1714, cards #FFFDF8, accent orange #EA580C",
+    "type": "Inter 800 title 110 px; card title 46 px, body 34 px",
+    "look": "white cards with a 3 px ink border and a solid 10 px ink shadow, numbered 01 02 03, a tilted accent tag",
+    "motion": "cards drop in one by one 0.35 s each with a 2 degree turn that settles; the card being spoken grows 4%",
+    "make": "HTML + GSAP",
+    "avoid": "soft blurred shadows; cards that all arrive at once"
+   }
+  },
+  {
+   "no": 3,
+   "name": "finance-explainer",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Bar progres dan angka perbandingan yang bergerak. Cocok untuk laporan bisnis, KPI, harga, dan ROI.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "deep green-black #051113",
+    "colours": "ink #FFFFFF, soft #7E9792, bar #1BC28A on track #12322B",
+    "type": "Inter 800 title 96 px; figures 64 px tabular",
+    "look": "two to four horizontal bars, label left and value right, rounded ends, unit always written",
+    "motion": "bars grow from the left in 0.9 s with the number counting along; the winner lands last and holds",
+    "make": "HTML + GSAP, all figures from one data module",
+    "avoid": "values without source or unit; bars that do not start at zero"
+   }
+  },
+  {
+   "no": 4,
+   "name": "science-explainer",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Alur proses langkah demi langkah di atas grid teknis. Cocok untuk menjelaskan cara kerja sistem atau produk.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "navy #05101E with a 60 px technical grid at 6%",
+    "colours": "ink #FFFFFF, soft #8A97AB, accent cyan #22B8CF, panels #0C1A2E",
+    "type": "Inter 800 title 92 px; step label Space Mono 30 px",
+    "look": "numbered step panels joined by a thin line, a small animated icon per step",
+    "motion": "a pulse runs down the line and lights each step as it is named",
+    "make": "HTML + SVG + GSAP",
+    "avoid": "text-only steps: every step shows its part working"
+   }
+  },
+  {
+   "no": 5,
+   "name": "kinetik-gelap",
+   "aliases": [
+    "kinetic-typography"
+   ],
+   "group": "Template cepat",
+   "description": "Teks tebal ritmis yang menghentak mengikuti suara. Cocok untuk hook, kutipan, peringatan, dan nasihat.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "black #09090B",
+    "colours": "ink #FFFFFF, one accent red #EF4444",
+    "type": "Inter 900, lines 130 px left-aligned, tight",
+    "look": "a small label with a short red rule, then 3 to 4 short lines stacked; only the punch line is red",
+    "motion": "each line snaps up on its spoken word (0.18 s), earlier lines stay; the last lands with a 6% overshoot",
+    "make": "HTML + GSAP, timed to the voice's words",
+    "avoid": "more than 5 words a line; centred text"
+   }
+  },
+  {
+   "no": 6,
+   "name": "news-breakdown",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Gaya siaran berita: tag breaking news, headline tebal, daftar fakta, dan ticker berjalan. Cocok untuk kabar terbaru dan regulasi.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "blue-black #090F18",
+    "colours": "ink #FFFFFF, panel #161D27, signal red #DA2524",
+    "type": "Inter 800 headline 104 px; facts 44 px; ticker 32 px capitals",
+    "look": "red tag, headline, fact rows with a 8 px red edge, a red ticker across the bottom",
+    "motion": "tag wipes in, headline line by line, facts 0.3 s apart, the ticker runs at constant speed",
+    "make": "HTML + GSAP",
+    "avoid": "a real broadcaster's name or logo; 'breaking' for old news; hiding that a clip is an illustration"
+   }
+  },
+  {
+   "no": 7,
+   "name": "cinematic-trailer",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Trailer sinematik: bar letterbox, kilau cahaya, dan judul dramatis. Cocok untuk teaser dan pengumuman besar.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "black #010205 with letterbox bars 8% top and bottom",
+    "colours": "ink #FFFFFF, flare cyan #38BDF8",
+    "type": "Inter 800 capitals 120 px, spacing +6%; small line 34 px, spacing +30%",
+    "look": "one title in the centre, a horizontal light flare behind it, a quiet sub-line",
+    "motion": "slow 4% push-in, flare sweeps once across the title, cuts to black between lines",
+    "make": "HTML + GSAP; flare as a blurred gradient, not a filter on footage",
+    "avoid": "more than 6 words on screen; constant glow"
+   }
+  },
+  {
+   "no": 8,
+   "name": "social-card",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Kartu kutipan ala postingan medsos: avatar, handle, kalimat kunci disorot. Cocok untuk kutipan viral dan opini singkat.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "ink blue #0C1217",
+    "colours": "card #15202B with 1 px line #26323E, ink #FFFFFF, highlight blue #1D9BF0 at 25%",
+    "type": "Inter 500 quote 58 px; name 700 38 px; handle 30 px",
+    "look": "one rounded post card: avatar, name, handle, quote, the key words highlighted",
+    "motion": "card rises and settles, highlight sweeps over the key words as they are spoken",
+    "make": "HTML + GSAP",
+    "avoid": "inventing a quote or a person; copying a platform's logo; made-up like counts"
+   }
+  },
+  {
+   "no": 9,
+   "name": "saas-demo",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Demo tampilan aplikasi: panel UI, kotak metrik, dan klik kursor. Cocok untuk memperkenalkan aplikasi atau layanan digital.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "black #08080A",
+    "colours": "panel #141417, row #1E1E24, accent indigo #6366F1, ink #FFFFFF",
+    "type": "Inter 800 title 92 px; UI text 38 px",
+    "look": "an app panel with one metric and 3 to 4 rows, a round cursor",
+    "motion": "cursor travels on a curve, the row lights on click, the result changes, camera moves 15% closer to it",
+    "make": "HTML + GSAP; use real screens of the app when there are any",
+    "avoid": "a fake screen shown as the real product; text under 34 px"
+   }
+  },
+  {
+   "no": 10,
+   "name": "slide-deck",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Presentasi multi-slide dengan poin bullet, nomor halaman, dan progress bar. Cocok untuk pitch deck dan materi kelas.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "white #F7FAFB",
+    "colours": "ink #0F172A, soft #475569, accent blue #2563EB",
+    "type": "Inter 800 title 104 px; points 46 px",
+    "look": "header with deck name and page number, title, 2 to 4 points with a blue left edge, a progress line at the bottom",
+    "motion": "slides push sideways 0.45 s, points come when spoken, progress moves evenly",
+    "make": "HTML + GSAP; /slideshow when they want a deck to present",
+    "avoid": "more than 4 points; reading the slide word for word"
+   }
+  },
+  {
+   "no": 11,
+   "name": "article-short",
+   "aliases": [],
+   "group": "Template cepat",
+   "description": "Ringkasan artikel/URL: progress bar, hook pembuka, angka sorotan, dan kesimpulan. Cocok untuk merangkum tulisan atau riset.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "violet-black #0B0A13",
+    "colours": "ink #FFFFFF, soft #9A94AD, accent violet #8B5CF6, box #1B1530",
+    "type": "Inter 800 headline 100 px; figure 120 px; line 42 px",
+    "look": "progress bar along the top edge, question headline, one boxed figure, one-line takeaway",
+    "motion": "bar fills over the whole film, the figure counts up, takeaway fades in under it",
+    "make": "HTML + GSAP",
+    "avoid": "a figure without its source; copying the article's sentences"
+   }
+  },
+  {
+   "no": 12,
+   "name": "stick-figure",
+   "aliases": [],
+   "group": "Engine 2D/3D",
+   "description": "Kartun stickman di dunia cerah dengan transisi cepat dan efek suara. Cocok untuk explainer \"bagaimana kalau\" dan cerita lucu.",
+   "weight": "sedang",
+   "build": "khusus",
+   "recipe": {
+    "ground": "bright cartoon world with thick outlines (sample: ship deck, browns #C3844B, #A7412A)",
+    "colours": "white round heads, black limbs, one costume colour per person",
+    "type": "Poppins 800 caption 64 px white, 1 to 2 words, low in the frame",
+    "look": "stick people with big heads and large eyes, expressive faces, a drawn set with depth",
+    "motion": "constant camera motion, whip pans between shots, limbs swing with overlap, captions pop per word",
+    "make": "custom: SVG characters with a small rig (head, torso, 4 limbs) in GSAP",
+    "avoid": "frozen poses; more than 3 characters in one film"
+   }
+  },
+  {
+   "no": 13,
+   "name": "kartun-3d",
+   "aliases": [
+    "zach-d-films"
+   ],
+   "group": "Engine 2D/3D",
+   "description": "Kartun 3D dengan karakter dan properti, slow-motion benturan, dan caption per kata. Cocok untuk explainer \"bisakah X menahan Y\".",
+   "weight": "berat",
+   "build": "khusus",
+   "recipe": {
+    "ground": "studio sky gradient #5284AB to #B3C5D3",
+    "colours": "skin and cloth in plain matte colours, impact red #E0563B",
+    "type": "Montserrat 800 caption 60 px white, 1 to 3 words",
+    "look": "simple 3D people and props, soft studio light, one clear experiment",
+    "motion": "slow motion at the impact with a red ripple, quick cuts before and after",
+    "make": "custom: three.js, deterministic, one object per mesh; start with props, people last",
+    "avoid": "blood or injury; weapons as the lesson; many detailed characters"
+   }
+  },
+  {
+   "no": 14,
+   "name": "minimalistic-graphics",
+   "aliases": [],
+   "group": "Engine 2D/3D",
+   "description": "Garis tipis hitam-putih: titik putih menaiki tangga, satu kalimat tenang. Cocok untuk motivasi dan pengembangan diri.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "pure black #000000",
+    "colours": "white lines #FFFFFF at 2 px, faded lines 25%",
+    "type": "Poppins 400 lowercase 46 px, one line near the top",
+    "look": "outlined steps and one white dot, nothing else",
+    "motion": "dot hops up the steps 0.5 s each; at the top an orbit draws around it and the line of text swaps",
+    "make": "SVG + GSAP",
+    "avoid": "colour, icons, capitals, a second sentence on screen"
+   }
+  },
+  {
+   "no": 15,
+   "name": "map-route",
+   "aliases": [],
+   "group": "Engine 2D/3D",
+   "description": "Peta kota 3D dengan rute yang tergambar sendiri, pin, ETA, dan kartu tujuan. Cocok untuk lokasi, rute, dan perjalanan.",
+   "weight": "berat",
+   "build": "khusus",
+   "recipe": {
+    "ground": "white city model #FBFCFB, greys #D3D4D5",
+    "colours": "route blue #2E7BF5, water #9FCAF3, parks #A9D79A, pin red #E5322D",
+    "type": "Inter 700 cards 38 px",
+    "look": "tilted 3D city blocks, parks and a river, ETA card, destination card",
+    "motion": "route draws itself while the camera follows, the ETA counts down, the pin drops with one bounce",
+    "make": "custom: three.js boxes, or real tiles with scripts/bake-basemap.mjs when the place is real",
+    "avoid": "an invented street plan shown as a real city"
+   }
+  },
+  {
+   "no": 16,
+   "name": "breakdown",
+   "aliases": [],
+   "group": "Engine 2D/3D",
+   "description": "Objek 3D terurai lapis demi lapis dengan label tiap komponen. Cocok untuk menjelaskan isi atau bagian sebuah produk.",
+   "weight": "berat",
+   "build": "khusus",
+   "recipe": {
+    "ground": "charcoal #131619, light falling from above",
+    "colours": "part greys #6D7484, label accent coral #E58A6A, ink #FFFFFF",
+    "type": "Inter 700 labels 34 px, Space Mono 24 px details",
+    "look": "one object floating, its layers spread apart vertically, thin leader lines to numbered labels",
+    "motion": "object turns 15 degrees, layers separate 0.15 s apart, each label draws its line then its text",
+    "make": "custom: three.js, or stacked CSS 3D planes for flat products",
+    "avoid": "parts the source does not name; labels crossing each other"
+   }
+  },
+  {
+   "no": 17,
+   "name": "graph",
+   "aliases": [],
+   "group": "Engine 2D/3D",
+   "description": "Grafik garis minimal yang tergambar sendiri sambil angka besar menghitung naik. Cocok untuk pertumbuhan dan pencapaian angka.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "white #FDFDFD",
+    "colours": "ink #0A0A0A, grid #E5E5E5",
+    "type": "Inter 900 figure 190 px tabular; axis 26 px",
+    "look": "one huge number, one thin black line with a dot at its tip",
+    "motion": "line draws left to right in 3 s while the number counts with it; a dashed drop line at the end, then 1 s still",
+    "make": "SVG + GSAP; the number is read from the curve at each frame",
+    "avoid": "a second series; a curve that is not the data"
+   }
+  },
+  {
+   "no": 18,
+   "name": "low-poly",
+   "aliases": [],
+   "group": "Engine 2D/3D",
+   "description": "3D low-poly ala PlayStation 1 dengan piksel kasar dan caption kuning. Cocok untuk cerita menyentuh dan nostalgia.",
+   "weight": "berat",
+   "build": "khusus",
+   "recipe": {
+    "ground": "warm interior browns #3C261A, #B5834D",
+    "colours": "caption yellow #F5E93B with black edge",
+    "type": "pixel or plain sans caption 44 px",
+    "look": "chunky low-resolution 3D with blocky textures, one quiet scene, one animal or person",
+    "motion": "slow camera, small living movements (ears, steam, petals), snapped to 12 poses a second",
+    "make": "custom: three.js drawn at 270x480 and scaled up without smoothing",
+    "avoid": "smooth high detail; fast cuts"
+   }
+  },
+  {
+   "no": 19,
+   "name": "dunia-balok",
+   "aliases": [
+    "minecraft"
+   ],
+   "group": "Engine 2D/3D",
+   "description": "Dunia balok voxel yang terbangun blok demi blok. Cocok untuk anak muda, game, dan proses membangun sesuatu.",
+   "weight": "berat",
+   "build": "khusus",
+   "recipe": {
+    "ground": "green hills #5C953B under a blue sky #B6D2F6",
+    "colours": "wood #644B33, stone #8A8A8A, window glow #F5B35A",
+    "type": "Silkscreen 90 px white with a hard shadow (see add-font)",
+    "look": "a building made of textured cubes on blocky terrain, flat block clouds",
+    "motion": "blocks drop in 0.04 s apart with a tiny bounce, the last piece slams with dust, windows light up",
+    "make": "custom: three.js instanced cubes with your own 16x16 textures",
+    "avoid": "the game's own textures, font, characters or name on screen"
+   }
+  },
+  {
+   "no": 20,
+   "name": "vektor-antariksa",
+   "aliases": [
+    "kurzgesagt"
+   ],
+   "group": "Engine 2D/3D",
+   "description": "Vektor datar luar angkasa: planet bercahaya, bintang berkedip, label cerah. Cocok untuk sains, astronomi, dan skala.",
+   "weight": "sedang",
+   "build": "khusus",
+   "recipe": {
+    "ground": "night violet #120A3D with small twinkling stars",
+    "colours": "planet creams #F3DCA5, label tags blue #2F80ED, teal #2CC5BD, orange #F08A3C, pink #FF3D68",
+    "type": "Poppins 700 tags 34 px; caption 46 px",
+    "look": "flat planets lit from one side with a dark crescent and a soft glow, coloured label tags, true relative sizes",
+    "motion": "objects slide into line one by one, tags pop after them, a slow drift of the stars",
+    "make": "custom: SVG with gradients and clip paths; simpler than it looks",
+    "avoid": "a channel's mascot birds or logo; wrong scale without saying so"
+   }
+  },
+  {
+   "no": 21,
+   "name": "pohon-garis",
+   "aliases": [
+    "dan-koe"
+   ],
+   "group": "Engine 2D/3D",
+   "description": "Satu titik tumbuh menjadi pohon garis bercabang di latar hitam. Cocok untuk pilihan hidup, kebiasaan, dan efek berlipat.",
+   "weight": "ringan",
+   "build": "khusus",
+   "recipe": {
+    "ground": "pure black #000000",
+    "colours": "white #FFFFFF, faded 35%",
+    "type": "Poppins 400 lowercase 44 px",
+    "look": "one dot that grows into a fine tree, branching in two each time",
+    "motion": "branches double every 0.35 s, the tips light up, one ring pulses from the root, the text line swaps once",
+    "make": "SVG or canvas from a seeded tree; thin 1.5 px lines",
+    "avoid": "colour; explaining text; more than two lines in the film"
+   }
+  },
+  {
+   "no": 22,
+   "name": "flat-kartun",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Kartun datar warna lembut dengan karakter kepala besar berbentuk kurva (tanpa sudut lurus) dan pose luwes, seperti video explainer edukasi. Cocok untuk penjelasan santai.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "soft grey-blue wall #AAB6BB over a pale floor #C8CDD2",
+    "colours": "shirt yellow #E5C149, trousers #3B597F, plant #4D8F5F, skin #F4D9BB, ink #2A2A2A",
+    "type": "Nunito 900 title 84 px ink; note 46 px",
+    "look": "one big-headed character built from curves, no outline, limbs as thick curved strokes, few props, blurred foreground plant",
+    "motion": "body leans and breathes all the time, gestures follow the voice with 0.1 s overlap, blinks at irregular seeded times",
+    "make": "SVG rig (head, torso, curved limbs as paths) + GSAP",
+    "avoid": "straight stiff limbs; text over the plant or other busy areas"
+   }
+  },
+  {
+   "no": 23,
+   "name": "kartun-garis",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Gambar tangan bergaris cokelat dengan karakter stickman yang ekspresif. Cocok untuk cerita dan humor.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "wood tan #E8CDA1 with thin wavy grain lines",
+    "colours": "single brown line #4A2C1A, white faces #FBF6EE",
+    "type": "Patrick Hand 70 px, capitals for the title (see add-font)",
+    "look": "hand-drawn brown outlines of one weight (6 px), stick person with an expressive round face, simple desk props",
+    "motion": "lines wobble at 8 poses a second, the face swaps between 3 to 4 moods, objects shrink or pile up with the story",
+    "make": "SVG paths, two or three drawn variants swapped in steps",
+    "avoid": "perfectly straight lines; fills with gradients"
+   }
+  },
+  {
+   "no": 24,
+   "name": "papercut",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Lapisan kertas guntingan bertumpuk dengan bayangan. Terasa hangat, cocok untuk dongeng, budaya, dan satwa.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "cream sky #FAE1C1",
+    "colours": "layers #D76438, #8C3A43, #4A2A5E, #3A5B91, #597BB4, sun #F0A658",
+    "type": "Nunito 900 title 130 px #4A2A5E with a light paper shadow; sub 56 px",
+    "look": "5 to 7 stacked paper layers with irregular cut edges, each with a soft shadow (0 8px 14px, 28%), figures as one flat cut shape",
+    "motion": "parallax: nearer layers move faster, the figure glides through them, layers rise into place at the start",
+    "make": "SVG polygons from a seeded random edge + drop shadows on the layer groups",
+    "avoid": "outlines; gradients inside a layer; more than one figure per layer"
+   }
+  },
+  {
+   "no": 25,
+   "name": "origami",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Dunia dari kertas lipat bersegi dengan sisi terang-gelap. Tenang dan elegan, cocok untuk alam dan lingkungan.",
+   "weight": "ringan-sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "pale green #E6EEE1",
+    "colours": "greens #A5CB9C, #7CAF77, #4D8857, #2C5F3F, water #9AC4DA and #76ACC6, trunk #7A5A3C",
+    "type": "Nunito 900 title 88 px #2C5F3F; note 46 px",
+    "look": "every object is 2 to 4 flat facets, one light and one dark side from the same light, white folded birds",
+    "motion": "objects unfold from a point facet by facet (0.4 s), a bird crosses once, very slow camera",
+    "make": "SVG polygons; fold by scaling each facet from its crease",
+    "avoid": "curves; outlines; facets lit from different sides"
+   }
+  },
+  {
+   "no": 26,
+   "name": "stop-motion",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Seperti boneka plastisin yang digerakkan patah-patah. Lucu dan terasa buatan tangan.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "warm paper wall #EEE1CA with a vignette, green table #7CC3A4",
+    "colours": "clay blue #56A6E1, orange blocks #E28B57 and #CB5F35, star #F5C542",
+    "type": "Nunito 900 title 88 px #8C2F3B",
+    "look": "rounded clay lumps with slightly uneven edges, small eyes and mouth, grainy surface",
+    "motion": "everything moves in steps of 12 poses a second, shapes change a little on each pose, squash on landing",
+    "make": "SVG shapes with 3 seeded variants; GSAP with steps() eases",
+    "avoid": "smooth tweens: the stepping is the style"
+   }
+  },
+  {
+   "no": 27,
+   "name": "diorama-lowpoly",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Miniatur bersegi dari sudut atas, seperti maket. Cocok untuk lokasi, perjalanan, dan peta.",
+   "weight": "berat",
+   "build": "siap",
+   "recipe": {
+    "ground": "olive ground #C8C059 fading to #E2D69B at the top and bottom",
+    "colours": "roofs #D76439, walls #E9DFC8, trees #225235 and #3C7C52, road #8A9092",
+    "type": "Nunito 900 title 84 px #3A2A14",
+    "look": "an isometric miniature seen from above: houses, trees, a road, one moving vehicle, three shades per box",
+    "motion": "slow diagonal drift of the whole model, the vehicle drives its route, trees pop up at the start",
+    "make": "three.js orthographic camera, or SVG isometric boxes when the scene is small",
+    "avoid": "a title laid over trees: keep the top 20% clear; perspective distortion"
+   }
+  },
+  {
+   "no": 28,
+   "name": "voxel-blok",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Dunia dari kubus-kubus kecil bertekstur piksel. Seru untuk anak muda dan topik game.",
+   "weight": "berat",
+   "build": "siap",
+   "recipe": {
+    "ground": "sky #93CCFD to #C3E4FE",
+    "colours": "grass #7CC953, earth #8A5A33, wood #A17343, stone #9A9A9A, water #4C86D8",
+    "type": "JetBrains Mono 700 72 px white with a hard dark shadow",
+    "look": "one floating island of cubes, three shades per cube, fine pixel texture",
+    "motion": "cubes fall into place 0.08 s apart, bottom to top, with a small settle; the island turns 10 degrees",
+    "make": "SVG isometric cubes up to about 150, three.js beyond",
+    "avoid": "a game's textures or characters; a cube falling through the title"
+   }
+  },
+  {
+   "no": 29,
+   "name": "avatar-blok",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Karakter berbadan kotak dengan warna cerah seperti mainan plastik. Ceria, cocok untuk penonton muda.",
+   "weight": "ringan-sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "sky #A6D9FF to #D3EDFD, grey road #A1A1A4",
+    "colours": "trees #4DAD58, blue #2B7BD0, violet #8B5FD0, orange #EE8A23, box #F0C057",
+    "type": "Archivo Black 110 px orange with a 6 px dark outline; note Nunito 900 50 px",
+    "look": "toy people made of boxes with a round-cornered head and a glossy highlight, simple street",
+    "motion": "stiff toy walk from the hips, bob on every step, they work together on one object",
+    "make": "SVG boxes with a small rig + GSAP",
+    "avoid": "a toy or game brand's figure, face print or logo"
+   }
+  },
+  {
+   "no": 30,
+   "name": "pixel-art",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Gambar piksel ala game jadul. Nostalgia dan humor.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "night blue #1B2950, earth #A85135",
+    "colours": "hills #00864F, grass #00E234, buildings #81749A, yellow #FFEC27, red #FF004D, white #FFF1E8",
+    "type": "Press Start 2P 56 px (see add-font), score line 30 px",
+    "look": "a side-scrolling game scene on a 8 px grid, 12 to 16 colours, a small runner, score counter",
+    "motion": "everything moves in whole 8 px steps at 12 poses a second, the background scrolls in 3 layers, words blink",
+    "make": "canvas at 135x240 scaled 8x without smoothing",
+    "avoid": "half-pixels, rotation, smooth fades; a known game's character"
+   }
+  },
+  {
+   "no": 31,
+   "name": "synthwave",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Neon ungu-magenta ala 80-an dengan grid menuju horizon. Cocok untuk teknologi dan musik.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "violet-black #12042B",
+    "colours": "sun #ECC94B to #EC754B to #EC4899, grid cyan #22D3EE, magenta #D61F8C",
+    "type": "Archivo Black 100 px capitals, white core with a magenta or cyan glow",
+    "look": "striped sun on the horizon, a perspective neon grid, thin stars",
+    "motion": "grid lines run toward the viewer at constant speed, the sun rises 8%, each title line lights up with one flicker",
+    "make": "SVG or canvas grid computed from time + GSAP",
+    "avoid": "neon on the body text; more than two glow colours"
+   }
+  },
+  {
+   "no": 32,
+   "name": "glitch-crt",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Layar TV tabung yang rusak dan berkedip. Cocok untuk teknologi, misteri, dan siber.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "black #121213 with fine grain and scan lines",
+    "colours": "grey-white #C9CACA, split red #FF3B5C and cyan #22D3EE 3 px apart",
+    "type": "JetBrains Mono 700, title 116 px capitals, text 58 px",
+    "look": "a failing tube screen: scan lines, grain, slight curve at the corners, text typed out",
+    "motion": "text types on, 2 to 3 short bursts (0.15 s) shift slices sideways, one roll of the picture before the key line",
+    "make": "HTML slices + seeded offsets; a canvas grain of 8 frames looped",
+    "avoid": "constant shaking; text left unreadable for over 0.2 s; fast full-screen flashes"
+   }
+  },
+  {
+   "no": 33,
+   "name": "liquid",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Gumpalan cairan yang menyatu dan memisah. Abstrak, cocok untuk kesehatan dan topik kreatif.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "cream #FCF5EB",
+    "colours": "water #3AABF2 to #2D74FB, coral text #E8506A, ink #1D2340",
+    "type": "Nunito 900 figure 170 px white inside the shape; text 60 px",
+    "look": "round blobs that merge and part, one gradient over all of them, lots of empty space",
+    "motion": "drops split, drift and join into one shape that holds the number; edges keep breathing",
+    "make": "SVG circles with a blur + contrast filter (goo), or metaballs on canvas",
+    "avoid": "white text where the blob has a hole; more than 12 blobs"
+   }
+  },
+  {
+   "no": 34,
+   "name": "kinetik-warna",
+   "aliases": [
+    "kinetic-typography-2d",
+    "kinetic-typography"
+   ],
+   "group": "Desain 2D",
+   "description": "Kata-kata besar yang muncul mengikuti suara. Cocok untuk kutipan, pengumuman, dan naskah padat.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "full colour fields that change: black #101010, yellow #FDCA00, orange #EE6F29, red #E43744",
+    "colours": "black or white text, whichever reads on the field",
+    "type": "Anton 150 to 300 px, mixed sizes in one sentence (see add-font; League Gothic is bundled)",
+    "look": "2 to 4 words at a time filling the width, the key word twice as big",
+    "motion": "each word lands on its spoken moment in 0.12 s, the field colour cuts on the key word",
+    "make": "HTML + GSAP, timed to the voice's words",
+    "avoid": "small text; more than one idea per colour; text that leaves half the frame empty"
+   }
+  },
+  {
+   "no": 35,
+   "name": "ikon-offset",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Ikon datar bergaris tebal dengan bayangan solid di kertas berpetak, satu warna utama, caption per kata. Tegas seperti panduan darurat atau infografik berita.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "pale blue paper #F5FBFD with a fine grid",
+    "colours": "one colour #1B7CD6 plus ink #14213D, tints #D6E9F8",
+    "type": "Inter 800 caption 64 px in the accent, one word at a time; Space Mono 28 px labels",
+    "look": "one flat icon in a rounded card with a solid 10 px offset shadow, corner marks, a step pill, a page count",
+    "motion": "card pops in, the icon draws its main part, a tick lands at the end, a solid bar wipes to the next step",
+    "make": "SVG icons + GSAP",
+    "avoid": "a second accent colour; blurred shadows; icons of different line weight"
+   }
+  },
+  {
+   "no": 36,
+   "name": "papan-tulis",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Spidol hitam di papan putih, gambar dan panah tergambar sendiri sesuai urutan penjelasan. Cocok untuk pelatihan, konsep, dan langkah demi langkah.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "board white #FAFBF6",
+    "colours": "marker black #1B1B1B, blue #2E7BD1, red #D6502F",
+    "type": "Patrick Hand 84 px (see add-font)",
+    "look": "marker drawings with round ends, 7 px lines, arrows and short labels, one drawing that grows",
+    "motion": "each stroke draws itself in the order it is explained, labels write on after their part, camera steps back to show the whole",
+    "make": "SVG paths with pathLength=1 and a dash offset tween",
+    "avoid": "a hand graphic; everything already drawn; perfect geometry"
+   }
+  },
+  {
+   "no": 37,
+   "name": "grafik-data",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Grafik editorial yang bergerak: batang berurutan, garis waktu, penghitung angka. Cocok kalau angkanya adalah ceritanya.",
+   "weight": "ringan-sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "off-white #F4F3ED",
+    "colours": "grey #B7B3AB, one accent #E1562C, ink #1B1B1B",
+    "type": "Nunito 900 title 84 px; values 52 px; figure 160 px",
+    "look": "bars or a dot grid, everything grey except the one figure the story is about, a direct label on it",
+    "motion": "bars grow in order 0.2 s apart, the accent one last, then the chart changes into the next shape",
+    "make": "SVG + GSAP, one data module; types/data.md",
+    "avoid": "a legend, two accents, missing source line"
+   }
+  },
+  {
+   "no": 38,
+   "name": "swiss-grid",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Merah, biru, kuning, hitam di atas grid yang terlihat, dengan angka raksasa dan bentuk geometris. Cocok untuk prinsip, kerangka, dan perbandingan.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "paper #F3F0E7 with visible thin column lines",
+    "colours": "ink #101010, red #E53120, blue #1B4C9B, yellow #F4C500, one of them per point",
+    "type": "Inter 800 number 520 px, title 100 px, small text 40 px",
+    "look": "giant number, a coloured rule, a short title, one geometric figure that shows the idea, all on the columns",
+    "motion": "number slides in on the grid, the rule draws, the figure builds from its parts; hard cuts",
+    "make": "HTML/SVG + GSAP",
+    "avoid": "centred layouts; rounded corners; shadows; old and new numbers readable at the same time"
+   }
+  },
+  {
+   "no": 39,
+   "name": "terminal-kode",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Jendela editor dan terminal gelap dengan kode yang terketik sendiri. Cocok untuk topik AI, koding, dan perangkat lunak.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "near-black #090D12",
+    "colours": "window #0D1117 with line #21262D, ink #E6EDF3, keyword #FF7B72, name #79C0FF, comment #8B949E, pass green #2EA043",
+    "type": "JetBrains Mono 42 px code; Inter 800 title 80 px",
+    "look": "one editor or terminal window with a title bar, real code of at most 10 lines",
+    "motion": "code types at a steady pace with a block cursor, the test line turns from red to green, camera goes to the line that matters",
+    "make": "HTML + GSAP; the registry's code-* blocks (/hyperframes-registry)",
+    "avoid": "code that does not run; text under 38 px; real keys or passwords"
+   }
+  },
+  {
+   "no": 40,
+   "name": "siluet",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Bentuk gelap orang dan tempat di depan langit fajar, senja, atau malam, dengan satu cahaya aksen. Cocok untuk cerita yang menyentuh, sejarah, dan alam.",
+   "weight": "ringan-sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "sky gradient that changes with time: #6B4796 to #F3757B, then #12111C to #2B1D4A",
+    "colours": "figures #12111C, far hills #5D3C53, one light #FFD27A",
+    "type": "Nunito 900 title 120 px white; sub 46 px",
+    "look": "black shapes of people and places in 3 depths against a glowing sky, one window or lamp as the accent",
+    "motion": "the sun sinks, the sky colours move through the film, the figure walks slowly home, the window lights at the turn",
+    "make": "SVG layers + GSAP on the gradient stops",
+    "avoid": "details inside the black shapes; more than one accent light"
+   }
+  },
+  {
+   "no": 41,
+   "name": "matematika",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Goresan biru, kuning, dan teal di latar gelap: rumus tersusun sepotong demi sepotong dan kurva tergambar sendiri. Cocok untuk matematika, fisika, dan statistik.",
+   "weight": "ringan-sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "blackboard #10141B with a faint grid",
+    "colours": "blue #4FB3D9, yellow #E3B341, teal #5CD0A9, ink #E6E6E6",
+    "type": "EB Garamond italic for variables 120 px, numbers 80 px",
+    "look": "thin drawn figures with tinted areas, each symbol in the colour of its part in the figure",
+    "motion": "the figure draws, then each term of the formula flies out of its part and joins the line; numbers are put in after",
+    "make": "SVG + GSAP; check every step of the sum",
+    "avoid": "a formula that appears all at once; colours that change meaning"
+   }
+  },
+  {
+   "no": 42,
+   "name": "kolase-dokumenter",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Meja penuh potongan kertas, kliping, dan stabilo, kamera mendekat ke bukti. Cocok untuk isu terkini, sejarah, dan \"kenapa ini terjadi\".",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "cork brown #C8A778 with a light grain",
+    "colours": "paper #F3ECD7, ink #1C1913, marker red #C9203F, highlight #F8D13A",
+    "type": "Anton 70 px clipping headlines (see add-font); Nunito 700 34 px notes",
+    "look": "torn paper clippings with tape on a desk, grey lines for text, a red circle, yellow highlighter, cut-out letters",
+    "motion": "clippings land with a 3 degree turn, the camera moves closer to each piece of evidence, the circle draws, letters drop one by one",
+    "make": "SVG torn edges from a seeded path + GSAP camera on one big board",
+    "avoid": "real newspapers' names or layouts; clippings not marked as illustrations"
+   }
+  },
+  {
+   "no": 43,
+   "name": "peta-perjalanan",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Peta bergaya dengan rute yang tergambar, pin berdenyut, dan kamera terbang antar lokasi. Cocok untuk geografi, sebaran, dan perjalanan.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "sea #CCE2E9",
+    "colours": "land #EDE6CF with edge #B79C78, route #DD4A35, ink #22262B",
+    "type": "Nunito 900 title 96 px; places 56 px; info card 44 px",
+    "look": "a simplified map, pins with a pulsing ring, a card with a hard shadow showing distance and time",
+    "motion": "the route draws while the camera follows its tip, pins drop on arrival, the camera pulls out to the whole route at the end",
+    "make": "SVG map from real outlines + GSAP camera; mark it 'bukan skala' when simplified",
+    "avoid": "wrong borders or order of places; a camera that loses the route tip"
+   }
+  },
+  {
+   "no": 44,
+   "name": "panel-komik",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Garis hitam tebal, warna cerah, arsir titik, balon bicara, dan kata bunyi. Cocok untuk cerita bertokoh dan sebelum-sesudah.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "cream page #FCF6E5",
+    "colours": "teal #3BCBAA, yellow #FCD142, red #ED4265, violet #560F73, ink #111111",
+    "type": "Bangers 70 px (see add-font)",
+    "look": "panels with a 8 px black border, dot pattern in the ground, speech bubbles, one starburst sound word",
+    "motion": "panels arrive one at a time, the bubble pops after the face changes, the sound word slams with a 3-frame shake, the page slides up",
+    "make": "SVG + GSAP",
+    "avoid": "known comic characters; more than 12 words in a bubble; more than 3 panels at once"
+   }
+  },
+  {
+   "no": 45,
+   "name": "isometrik-garis",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Gambar teknik isometrik bergaris terang di latar gelap, tergambar garis demi garis lalu bagiannya bergerak. Cocok untuk sistem, alur, dan logistik.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "blue-black #0D171F",
+    "colours": "line #7FC4E8, face #16242E, flow amber #FBBF24, ink #FFFFFF",
+    "type": "Inter 800 title 84 px; JetBrains Mono 34 px tags",
+    "look": "isometric outline boxes with small tags, amber path between them, one parcel that travels, a progress bar",
+    "motion": "lines draw the boxes one by one, then the parcel moves along the path and the status text changes",
+    "make": "SVG isometric paths + GSAP",
+    "avoid": "filled colourful boxes; paths that cross behind boxes without order"
+   }
+  },
+  {
+   "no": 46,
+   "name": "siaran-retro",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Grafis TV 80-90an: judul krom, panel timbul, teks berjalan, dilihat lewat layar tabung. Cocok untuk nostalgia, sejarah teknologi, dan budaya.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "deep blue #0B0B4A to violet #341543, seen through a tube screen",
+    "colours": "orange #DE7601, pink #DC3596, cyan #35B6DC, green #6BE07A, chrome #C9D3E6",
+    "type": "Archivo Black 120 px; chrome as a grey-blue gradient with a dark middle line",
+    "look": "raised panels, chrome titles, thick bars, a running text band, light scan lines",
+    "motion": "titles fly in from depth and lock with a glint, bars rise, the text band runs without stopping",
+    "make": "HTML + GSAP, scan lines as one static overlay",
+    "avoid": "a real station's logo or jingle; unreadable chrome on small text"
+   }
+  },
+  {
+   "no": 47,
+   "name": "flat-sains",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Bentuk gemuk tanpa garis tepi dengan gradasi kaya dan cahaya lembut di latar luar angkasa, dengan tokoh bulat bermata besar. Cocok untuk sains pop dan \"cara kerja\".",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "space blue #0B0D33 to violet #341964 with stars and fine grain",
+    "colours": "planet blue #1D8CD2 and #43ADE4, green #36D07F, sun #FFC533, pink #F0648C",
+    "type": "Nunito 900 title 88 px; white label pills 40 px with dark text",
+    "look": "plump shapes without outline, rich gradients, rim light and soft glow, a small round helper with big eyes",
+    "motion": "things float and breathe, light travels as a beam or particles, the helper reacts, labels pop on their word",
+    "make": "SVG gradients + GSAP; the glow is one blurred copy",
+    "avoid": "a known channel's birds or mascots; facts simplified until wrong"
+   }
+  },
+  {
+   "no": 48,
+   "name": "memphis",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Pastel bertabrakan dengan warna primer, garis hitam tebal, bayangan keras, coretan zigzag dan konfeti ala desain 80-an. Cocok untuk listicle dan konten ceria.",
+   "weight": "ringan-sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "pastels that change per point: mint #A7E4CF, pink #F7C2D0, yellow #FDEFA5, with a violet #C9B6F4 corner",
+    "colours": "primary #FF4F9A, #2961FD, #00B29E, #FFC82E, ink #131313",
+    "type": "Archivo Black 84 px; number 180 px white with a thick outline",
+    "look": "circle with a big number, black outlines (6 px), hard 12 px shadows, zigzags, dots, triangles",
+    "motion": "shapes spin and bounce in with the number, striped wipe between points, small shapes keep wiggling",
+    "make": "SVG + GSAP",
+    "avoid": "calm or serious topics; two points sharing one ground; text on a striped area"
+   }
+  },
+  {
+   "no": 49,
+   "name": "isometrik-pastel",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Maket isometrik berwarna pastel dengan satu aksen koral dan orang-orang kecil, ditelusuri kamera dari ujung ke ujung. Cocok untuk alur proses dan sistem.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "lilac white #F2EEF9",
+    "colours": "platform #C3CAE9, towers #8D9BD4 and #717EBE, green #7CC9A5, peach #F0B49E, one accent coral #E85C4A, ink #2C2F57",
+    "type": "Nunito 900 title 92 px; tags 30 px; counter 54 px on a dark pill",
+    "look": "a clean isometric model on one platform, rounded tags, tiny coral things that carry the process",
+    "motion": "pieces grow out of the platform, coral items travel from start to end, the camera follows them, the counter runs",
+    "make": "SVG isometric boxes + GSAP; three.js with an orthographic camera for long models",
+    "avoid": "a second accent; tags covering the title"
+   }
+  },
+  {
+   "no": 50,
+   "name": "manga",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Halaman manga hitam-putih: panel miring, garis fokus, screentone, kata bunyi. Cocok untuk cerita dramatis dan mitos vs fakta.",
+   "weight": "sedang",
+   "build": "siap",
+   "recipe": {
+    "ground": "page #F4F2E8",
+    "colours": "black #111111, white #FFFFFF, greys only as dot pattern",
+    "type": "Archivo Black 52 px for speech; sound words 170 px slanted",
+    "look": "slanted panels with 7 px borders, dot screens, focus lines, one giant sound word",
+    "motion": "panels snap in, focus lines jitter at 12 poses a second for half a second, the sound word hits with a 2-frame white flash at most",
+    "make": "SVG + GSAP; dots as an SVG pattern",
+    "avoid": "colour; a known series' characters; small text in slanted boxes"
+   }
+  },
+  {
+   "no": 51,
+   "name": "mockup-layar",
+   "aliases": [],
+   "group": "Desain 2D",
+   "description": "Layar HP atau browser yang dipakai di depan penonton: jari mengetuk, teks terketik, pesan muncul, kamera mendekat ke bagian penting. Cocok untuk tutorial aplikasi dan AI, contoh prompt, dan promo aplikasi.",
+   "weight": "ringan",
+   "build": "siap",
+   "recipe": {
+    "ground": "white-blue #F0F3F6 with a soft blue glow",
+    "colours": "phone #16171C, bubble and button #3B6CF2, screen #EEF1F4, ink #14161C",
+    "type": "Inter 800 title 76 px; chat text 40 px",
+    "look": "one phone or browser, real steps, a step pill above, a caption that names the action",
+    "motion": "text types, a finger dot taps with a ring, the answer comes line by line, camera goes to the field in use and back",
+    "make": "HTML + GSAP at real device proportions",
+    "avoid": "a real app's screen redrawn from memory; private data; text under 36 px"
+   }
+  }
+ ],
+ "types": [
+  {
+   "no": 1,
+   "name": "Sains pop / explainer",
+   "description": "Menjelaskan \"kok bisa?\" dengan analogi sehari-hari; rasa ingin tahu jadi mesinnya.",
+   "fits": "Fenomena, perilaku, \"kenapa\" sesuatu terjadi",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Pertanyaan atau fakta mengejutkan dari sumber"
+    },
+    {
+     "part": "konteks",
+     "share": "sekitar 15%",
+     "content": "Siapa, di mana, kapan"
+    },
+    {
+     "part": "inti",
+     "share": "sekitar 40%",
+     "content": "1-2 penjelasan \"kok bisa?\" dengan analogi"
+    },
+    {
+     "part": "dampak",
+     "share": "sekitar 20%",
+     "content": "Artinya bagi alam dan bagi kita"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Ajakan sederhana + identitas lembaga"
+    }
+   ],
+   "styles": [
+    "science-explainer",
+    "vektor-antariksa",
+    "flat-kartun",
+    "flat-sains",
+    "papercut",
+    "origami",
+    "papan-tulis",
+    "matematika"
+   ]
+  },
+  {
+   "no": 2,
+   "name": "Storytelling",
+   "description": "Cerita bertokoh dari awal sampai akhir: situasi, masalah, perjalanan, hasil.",
+   "fits": "Kronologi kejadian dengan tokoh (penyelamatan, rehabilitasi, perjalanan)",
+   "structure": [
+    {
+     "part": "pembuka",
+     "share": "0-5 dtk",
+     "content": "Situasi awal tokoh, langsung ke momen yang menarik"
+    },
+    {
+     "part": "masalah",
+     "share": "sekitar 25%",
+     "content": "Apa yang terjadi pada tokoh"
+    },
+    {
+     "part": "perjalanan",
+     "share": "sekitar 35%",
+     "content": "Usaha, proses, orang-orang yang terlibat"
+    },
+    {
+     "part": "akhir",
+     "share": "sekitar 20%",
+     "content": "Hasil atau keadaan sekarang"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Pesan + ajakan + identitas lembaga"
+    }
+   ],
+   "styles": [
+    "stick-figure",
+    "low-poly",
+    "kartun-garis",
+    "papercut",
+    "stop-motion",
+    "siluet",
+    "panel-komik",
+    "kolase-dokumenter",
+    "manga"
+   ]
+  },
+  {
+   "no": 3,
+   "name": "Listicle (fakta bernomor)",
+   "description": "\"3 hal yang...\": poin-poin bernomor, poin terkuat di akhir.",
+   "fits": "Banyak fakta lepas, angka, profil",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Janji jumlah poin: \"3 hal yang...\""
+    },
+    {
+     "part": "poin",
+     "share": "sekitar 80%",
+     "content": "3-5 poin, satu poin = satu adegan atau dua. Poin terkuat di akhir"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Ajakan + identitas lembaga"
+    }
+   ],
+   "styles": [
+    "collage-explainer",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "ikon-offset",
+    "swiss-grid",
+    "memphis",
+    "grafik-data"
+   ]
+  },
+  {
+   "no": 4,
+   "name": "Mitos vs fakta",
+   "description": "\"Katanya... Faktanya...\": meluruskan anggapan yang keliru.",
+   "fits": "Anggapan keliru di masyarakat, materi meluruskan sesuatu",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Mitos paling umum sebagai pertanyaan"
+    },
+    {
+     "part": "mitos-fakta",
+     "share": "sekitar 80%",
+     "content": "2-3 pasang: \"Katanya... Faktanya...\" + penjelasan singkat"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Kesimpulan + ajakan + identitas lembaga"
+    }
+   ],
+   "styles": [
+    "stick-figure",
+    "kartun-3d",
+    "kartun-garis",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "ikon-offset",
+    "papan-tulis",
+    "panel-komik",
+    "manga"
+   ]
+  },
+  {
+   "no": 5,
+   "name": "Berita singkat",
+   "description": "Inti kejadian, fakta 5W, kenapa penting, dan langkah berikutnya.",
+   "fits": "Pengumuman, penindakan, kegiatan resmi, kabar terbaru",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Inti kejadian dalam satu kalimat"
+    },
+    {
+     "part": "fakta",
+     "share": "sekitar 40%",
+     "content": "Siapa, apa, di mana, kapan, berapa"
+    },
+    {
+     "part": "alasan",
+     "share": "sekitar 30%",
+     "content": "Kenapa ini penting, aturan atau status yang terkait (dari sumber)"
+    },
+    {
+     "part": "lanjutan",
+     "share": "sekitar 15%",
+     "content": "Apa langkah berikutnya menurut sumber"
+    },
+    {
+     "part": "penutup",
+     "share": "5 dtk",
+     "content": "Identitas lembaga + ajakan singkat"
+    }
+   ],
+   "styles": [
+    "news-breakdown",
+    "article-short",
+    "ikon-offset",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "grafik-data",
+    "peta-perjalanan",
+    "kolase-dokumenter"
+   ]
+  },
+  {
+   "no": 6,
+   "name": "Tutorial langkah demi langkah",
+   "description": "Persiapan, langkah berurutan, lalu hasil akhirnya.",
+   "fits": "Cara memakai, langkah kerja, panduan, prosedur",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Hasil akhir atau masalah yang diselesaikan: \"Mau X dalam 3 langkah?\""
+    },
+    {
+     "part": "persiapan",
+     "share": "sekitar 10%",
+     "content": "Yang perlu disiapkan (alat, akun, bahan), hanya bila ada di sumber"
+    },
+    {
+     "part": "langkah",
+     "share": "sekitar 70%",
+     "content": "3-6 langkah berurutan, satu langkah = satu adegan atau dua"
+    },
+    {
+     "part": "hasil",
+     "share": "sekitar 10%",
+     "content": "Seperti apa hasilnya, atau tanda langkah berhasil"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Ajakan mencoba + identitas"
+    }
+   ],
+   "styles": [
+    "science-explainer",
+    "saas-demo",
+    "mockup-layar",
+    "papan-tulis",
+    "ikon-offset",
+    "isometrik-pastel"
+   ]
+  },
+  {
+   "no": 7,
+   "name": "Promo",
+   "description": "Masalah penonton, produk sebagai solusi, bukti, lalu satu ajakan jelas.",
+   "fits": "Produk, layanan, buku, acara yang ingin dikenalkan atau dijual",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Masalah atau keinginan penonton, bukan nama produk"
+    },
+    {
+     "part": "masalah",
+     "share": "sekitar 15%",
+     "content": "Kenapa masalah itu mengganggu"
+    },
+    {
+     "part": "solusi",
+     "share": "sekitar 25%",
+     "content": "Produk sebagai jawaban: apa itu, untuk siapa"
+    },
+    {
+     "part": "bukti",
+     "share": "sekitar 35%",
+     "content": "2-3 keunggulan atau isi utama, sedapat mungkin dengan angka dari sumber"
+    },
+    {
+     "part": "ajakan",
+     "share": "5-8 dtk",
+     "content": "Satu ajakan jelas (beli, unduh, daftar, kunjungi) + tempatnya"
+    }
+   ],
+   "styles": [
+    "product-launch",
+    "saas-demo",
+    "cinematic-trailer",
+    "mockup-layar",
+    "memphis",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "flat-kartun",
+    "swiss-grid"
+   ]
+  },
+  {
+   "no": 8,
+   "name": "Studi kasus",
+   "description": "Sebelum, apa yang dilakukan, sesudah, dengan hasil terukur.",
+   "fits": "Laporan proyek atau uji coba dengan kondisi awal dan hasil",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Hasil paling mencolok atau masalah paling berat"
+    },
+    {
+     "part": "kondisi-awal",
+     "share": "sekitar 20%",
+     "content": "Situasi dan masalah sebelum tindakan (lokasi, skala, kendala)"
+    },
+    {
+     "part": "tindakan",
+     "share": "sekitar 30%",
+     "content": "Apa yang dilakukan, metode atau produk yang dipakai, urut sesuai sumber"
+    },
+    {
+     "part": "hasil",
+     "share": "sekitar 30%",
+     "content": "Angka sebelum vs sesudah, waktu, biaya, atau dampak, semuanya dari sumber"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Pelajaran utama + ajakan + identitas"
+    }
+   ],
+   "styles": [
+    "finance-explainer",
+    "graph",
+    "grafik-data",
+    "isometrik-garis",
+    "kolase-dokumenter",
+    "papan-tulis",
+    "isometrik-pastel"
+   ]
+  },
+  {
+   "no": 9,
+   "name": "Tanya-jawab (FAQ)",
+   "description": "Pertanyaan yang sering muncul dijawab satu per satu.",
+   "fits": "Banyak pertanyaan, materi berbentuk tanya-jawab",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Pertanyaan paling sering atau paling bikin penasaran"
+    },
+    {
+     "part": "tanya-jawab",
+     "share": "sekitar 85%",
+     "content": "3-5 pasang: pertanyaan singkat, lalu jawaban 1-3 kalimat"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Ajakan bertanya lagi di kolom komentar + identitas"
+    }
+   ],
+   "styles": [
+    "social-card",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "ikon-offset",
+    "kartun-garis",
+    "mockup-layar",
+    "flat-kartun"
+   ]
+  },
+  {
+   "no": 10,
+   "name": "Perbandingan A vs B",
+   "description": "Dua pilihan dibandingkan adil per aspek, lalu kapan memilih masing-masing.",
+   "fits": "Dua pilihan, metode, atau kondisi yang dibandingkan",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Dilema penonton: \"A atau B?\""
+    },
+    {
+     "part": "kenalan",
+     "share": "sekitar 15%",
+     "content": "Satu kalimat tentang A dan satu tentang B"
+    },
+    {
+     "part": "banding",
+     "share": "sekitar 60%",
+     "content": "3-4 aspek (biaya, waktu, hasil, kemudahan), tiap aspek: A lalu B"
+    },
+    {
+     "part": "kesimpulan",
+     "share": "sekitar 15%",
+     "content": "Kapan memilih A, kapan memilih B"
+    },
+    {
+     "part": "penutup",
+     "share": "5 dtk",
+     "content": "Ajakan + identitas"
+    }
+   ],
+   "styles": [
+    "finance-explainer",
+    "swiss-grid",
+    "grafik-data",
+    "ikon-offset",
+    "panel-komik",
+    "papan-tulis"
+   ]
+  },
+  {
+   "no": 11,
+   "name": "Presentasi",
+   "description": "Seperti slide: judul, agenda, materi per pokok bahasan, ringkasan.",
+   "fits": "Materi kelas, pitch, laporan rapat, sosialisasi",
+   "structure": [
+    {
+     "part": "judul",
+     "share": "0-5 dtk",
+     "content": "Topik + manfaat bagi penonton dalam satu kalimat"
+    },
+    {
+     "part": "agenda",
+     "share": "sekitar 10%",
+     "content": "3-4 pokok bahasan yang akan dibahas"
+    },
+    {
+     "part": "materi",
+     "share": "sekitar 65%",
+     "content": "Tiap pokok bahasan 1-2 adegan, satu ide per adegan, urut sesuai agenda"
+    },
+    {
+     "part": "ringkasan",
+     "share": "sekitar 15%",
+     "content": "3 poin kunci yang perlu diingat"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Langkah lanjut atau kontak + identitas"
+    }
+   ],
+   "styles": [
+    "slide-deck",
+    "collage-explainer",
+    "papan-tulis",
+    "swiss-grid"
+   ]
+  },
+  {
+   "no": 12,
+   "name": "Peringatan",
+   "description": "Tanda bahaya, risikonya, lalu apa yang harus dan jangan dilakukan.",
+   "fits": "Keselamatan, bahaya, larangan, imbauan resmi",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Bahaya utama dalam satu kalimat tegas"
+    },
+    {
+     "part": "tanda",
+     "share": "sekitar 25%",
+     "content": "Cara mengenali kondisi berbahaya"
+    },
+    {
+     "part": "risiko",
+     "share": "sekitar 20%",
+     "content": "Akibat bila diabaikan, sesuai sumber"
+    },
+    {
+     "part": "tindakan",
+     "share": "sekitar 40%",
+     "content": "Yang harus dilakukan dan yang jangan dilakukan, berurutan"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Kontak darurat atau rujukan resmi + identitas"
+    }
+   ],
+   "styles": [
+    "ikon-offset",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "news-breakdown",
+    "papan-tulis",
+    "siluet"
+   ]
+  },
+  {
+   "no": 13,
+   "name": "Nasihat",
+   "description": "Situasi yang dekat dengan penonton, satu pesan utama, langkah kecil untuk hari ini.",
+   "fits": "Motivasi, nilai hidup, renungan, kutipan tokoh",
+   "structure": [
+    {
+     "part": "hook",
+     "share": "0-3 dtk",
+     "content": "Pertanyaan atau situasi yang sering dialami penonton"
+    },
+    {
+     "part": "cermin",
+     "share": "sekitar 25%",
+     "content": "Gambaran situasi itu, supaya penonton merasa \"ini aku\""
+    },
+    {
+     "part": "pesan",
+     "share": "sekitar 40%",
+     "content": "Satu nasihat utama + alasan atau contoh singkat"
+    },
+    {
+     "part": "langkah",
+     "share": "sekitar 20%",
+     "content": "1-3 langkah kecil yang bisa dilakukan hari ini"
+    },
+    {
+     "part": "penutup",
+     "share": "5-8 dtk",
+     "content": "Satu kalimat yang mudah diingat + identitas"
+    }
+   ],
+   "styles": [
+    "social-card",
+    "kinetik-gelap",
+    "kinetik-warna",
+    "pohon-garis",
+    "minimalistic-graphics"
+   ]
+  },
+  {
+   "no": 14,
+   "name": "Custom",
+   "description": "Struktur sendiri dari pengguna (mis. testimoni, profil lembaga, ucapan hari besar).",
+   "fits": "Materi yang tidak cocok dengan 1-13",
+   "structure": [],
+   "styles": []
+  }
+ ]
+}

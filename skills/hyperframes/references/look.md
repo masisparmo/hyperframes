@@ -20,6 +20,8 @@ Use the brand's own fonts when the capture shipped their files or they are bundl
 
 ## From a reference
 
+No reference and no brand: `style-catalog.md` has 51 measured styles to start from.
+
 For a reference video, follow `video-reference.md` first: it measures the file and writes `STYLE.md`.
 
 A reference film or image gives its grammar, never its content: shot lengths, how titles enter and leave, the transitions, the palette roles, the type's scale and weight. Snapshot it next to yours (`snapshot --at <t,…> --against ref.mp4`) and write the grammar down, marking what you measured apart from what you guessed.
