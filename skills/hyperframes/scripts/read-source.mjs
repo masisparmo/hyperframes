@@ -2,7 +2,7 @@
 // read-source.mjs: turn a person's source (Word, PowerPoint, Excel, CSV, text, subtitles, HTML, PDF, YouTube link)
 // into Markdown with a locator on every part, so each claim in a video can be traced back. No npm dependencies.
 //
-//   node read-source.mjs <file|youtube-url> [-o out.md] [--max-rows 500] [--lang id] [--project .]
+//   node read-source.mjs <file|youtube-url> [-o out.md] [--max-rows 500] [--lang id] [--style] [--project .]
 //
 // Exit codes: 0 read; 1 failed (the message says why); 3 this script cannot read it here, the message says what to use.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -12,7 +12,7 @@ import { inflateRawSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 
 const MAX_ENTRY = 200 * 1024 * 1024;
-export const YOUTUBE_MODEL = "gemini-3.8-flash";
+export const GEMINI_MODEL = "gemini-3.8-flash";
 
 export class SourceError extends Error {
   constructor(message, code = 1) {
@@ -447,10 +447,47 @@ export function youtubeId(input) {
   return /^[\w-]{11}$/.test(id ?? "") ? id : null;
 }
 
+// One text answer from Gemini. Errors never repeat the key.
+export async function askGemini(input, { key, fetchImpl = fetch }) {
+  let res;
+  let raw;
+  try {
+    res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      signal: AbortSignal.timeout(600_000),
+      body: JSON.stringify({ model: GEMINI_MODEL, input, store: false }),
+    });
+    raw = await res.text();
+  } catch (e) {
+    throw new SourceError(
+      `Gemini could not be reached (${e?.cause?.code ?? e.message}). In a cloud session the person may need to allow generativelanguage.googleapis.com.`,
+      3,
+    );
+  }
+  if (!res.ok)
+    throw new SourceError(`Gemini refused (HTTP ${res.status}: ${raw.split(key).join("[redacted]").slice(0, 300)}).`, 3);
+  const payload = JSON.parse(raw);
+  const text = (payload.steps ?? [])
+    .filter((s) => s.type === "model_output")
+    .flatMap((s) => s.content ?? [])
+    .filter((p) => p.type === "text")
+    .map((p) => p.text)
+    .join("")
+    .trim();
+  if (payload.status !== "completed" || !text) throw new SourceError("Gemini gave no complete answer.", 3);
+  return text;
+}
+
 const ASK_TRANSCRIPT =
   "Ask the person for the transcript (on YouTube: the description, then Show transcript) or a subtitle file. Do not guess what the video says.";
 
-export async function readYoutube(id, { lang = "id", key, fetchImpl = fetch } = {}) {
+const CONTENT_PROMPT = (lang) =>
+  `Take research notes on this video in the language "${lang}". Report only what is said or shown; never fill gaps from general knowledge. Write in your own words, not as a transcript. Use these headings: Main point; Outline (each item starts with its [MM:SS] time); Facts, numbers and names (each with its [MM:SS] time, and whether it was said or shown on screen); Short quotes (at most 3, each under 15 words, with time and speaker); Unclear or unverifiable parts. If you cannot access the video, reply with exactly NO_ACCESS.`;
+const STYLE_PROMPT = (lang) =>
+  `Describe how this video is made, in the language "${lang}", so its style can guide a film on another topic. Do not describe or retell its topic. Use these headings, with [MM:SS] examples: Opening 3 seconds; Pace (estimated seconds per shot, where it speeds up); Transitions; Colours and light; Type (size, weight, position); How titles and captions enter and leave; Framing and camera moves; Graphics and materials; Music, effects and voice delivery; What makes the style recognisable (3 to 5 points). Mark every number as an estimate. Ignore watermarks and platform buttons. If you cannot access the video, reply with exactly NO_ACCESS.`;
+
+export async function readYoutube(id, { lang = "id", style = false, key, fetchImpl = fetch } = {}) {
   const url = `https://www.youtube.com/watch?v=${id}`;
   let about = null;
   try {
@@ -462,50 +499,29 @@ export async function readYoutube(id, { lang = "id", key, fetchImpl = fetch } = 
     // The title is a nicety: the video can still be read without it.
   }
   if (!key) throw new SourceError(`Reading a YouTube link needs GEMINI_API_KEY (project .env or environment). ${ASK_TRANSCRIPT}`, 3);
-  let res;
+  let body;
   try {
-    res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/interactions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      signal: AbortSignal.timeout(600_000),
-      body: JSON.stringify({
-        model: YOUTUBE_MODEL,
-        input: [
-          {
-            type: "text",
-            text: `Take research notes on this video in the language "${lang}". Report only what is said or shown; never fill gaps from general knowledge. Write in your own words, not as a transcript. Use these headings: Main point; Outline (each item starts with its [MM:SS] time); Facts, numbers and names (each with its [MM:SS] time, and whether it was said or shown on screen); Short quotes (at most 3, each under 15 words, with time and speaker); Unclear or unverifiable parts. If you cannot access the video, reply with exactly NO_ACCESS.`,
-          },
-          { type: "video", uri: url },
-        ],
-        store: false,
-      }),
-    });
+    body = await askGemini(
+      [
+        {
+          type: "text",
+          text: (style ? STYLE_PROMPT : CONTENT_PROMPT)(lang),
+        },
+        { type: "video", uri: url },
+      ],
+      { key, fetchImpl },
+    );
   } catch (e) {
-    throw new SourceError(
-      `Gemini could not be reached (${e?.cause?.code ?? e.message}). In a cloud session the person may need to allow generativelanguage.googleapis.com. ${ASK_TRANSCRIPT}`,
-      3,
-    );
+    throw new SourceError(`${e.message} Only public videos work. ${ASK_TRANSCRIPT}`, 3);
   }
-  const raw = await res.text();
-  if (!res.ok)
-    throw new SourceError(
-      `Gemini refused the video (HTTP ${res.status}: ${raw.split(key).join("[redacted]").slice(0, 300)}). Only public videos work. ${ASK_TRANSCRIPT}`,
-      3,
-    );
-  const payload = JSON.parse(raw);
-  const body = (payload.steps ?? [])
-    .filter((s) => s.type === "model_output")
-    .flatMap((s) => s.content ?? [])
-    .filter((p) => p.type === "text")
-    .map((p) => p.text)
-    .join("")
-    .trim();
-  if (payload.status !== "completed" || !body || /^NO_ACCESS\b/.test(body))
+  if (/^NO_ACCESS\b/.test(body))
     throw new SourceError(`Gemini could not read this video. ${ASK_TRANSCRIPT}`, 3);
   return {
     title: about?.title,
     body: `${about ? `Video: ${about.title}\nChannel: ${about.author_name}\n` : ""}Link: ${url}\n\n${body}`,
-    notes: ["These are AI notes on the video, not a transcript: check every number, name and quote you use at its time in the video."],
+    notes: style
+      ? ["Gemini's description of the style: every number is an estimate. Mark it dugaan in STYLE.md."]
+      : ["These are AI notes on the video, not a transcript: check every number, name and quote you use at its time in the video."],
   };
 }
 
@@ -527,19 +543,21 @@ export function readFile(path, options = {}) {
   if (/^\.(xlsx|xlsm|xltx)$/.test(ext)) return readXlsx(openZip(buf), options);
   if (/^\.html?$/.test(ext)) return readHtml(buf);
   if (/^\.(txt|md|markdown|csv|tsv|srt|vtt|json|rst|log)$/.test(ext)) return readText(buf);
+  if (/^\.(mp4|mov|m4v|webm|mkv|mp3|wav|m4a)$/.test(ext))
+    throw new SourceError("This is a video or sound file: use scripts/study-video.mjs (references/video-reference.md).", 3);
   throw new SourceError(
     `No reader for "${ext || "a file without an extension"}". Read it with your own tools, or ask the person for a PDF, Word, PowerPoint, Excel, text or Markdown version.`,
     3,
   );
 }
 
-async function geminiKey(project) {
+export async function geminiKey(project, use = "the video link goes to that key's Gemini account") {
   try {
     // media-use owns the .env rules: which keys a project file may set, and whose account they use.
     const { loadEnvFromDir, noteProjectProviderKey } = await import("../../media-use/audio/scripts/lib/heygen.mjs");
     loadEnvFromDir(project);
     const name = process.env.GEMINI_API_KEY ? "GEMINI_API_KEY" : "GOOGLE_API_KEY";
-    if (process.env[name]) noteProjectProviderKey(name, "the video link goes to that key's Gemini account");
+    if (process.env[name]) noteProjectProviderKey(name, use);
   } catch {
     // /hyperframes installed without /media-use: the environment only.
   }
@@ -548,16 +566,23 @@ async function geminiKey(project) {
 
 async function main(argv) {
   const opts = { "-o": null, "--max-rows": "500", "--lang": "id", "--project": "." };
+  const style = argv.includes("--style");
+  argv = argv.filter((a) => a !== "--style");
   const pos = [];
   for (let i = 0; i < argv.length; i++)
     if (argv[i] in opts) opts[argv[i]] = argv[++i];
     else pos.push(argv[i]);
   if (pos.length !== 1)
-    throw new SourceError("usage: read-source.mjs <file|youtube-url> [-o out.md] [--max-rows 500] [--lang id] [--project .]");
+    throw new SourceError("usage: read-source.mjs <file|youtube-url> [-o out.md] [--max-rows 500] [--lang id] [--style] [--project .]");
   const [input] = pos;
   const id = youtubeId(input);
   let result;
-  if (id) result = await readYoutube(id, { lang: opts["--lang"], key: await geminiKey(opts["--project"]) });
+  if (id) result = await readYoutube(id, { lang: opts["--lang"], style, key: await geminiKey(opts["--project"]) });
+  else if (/^https?:\/\/([\w-]+\.)*(tiktok|instagram|facebook)\.com\//i.test(input))
+    throw new SourceError(
+      "Reels and TikTok links cannot be read. Ask the person to save the video with the app's own Share menu (when its owner allows it) and attach the file; see references/video-reference.md.",
+      3,
+    );
   else if (/^https?:\/\//i.test(input))
     throw new SourceError("For a web article, use your own web-reading tool; see references/sources.md.", 3);
   else {

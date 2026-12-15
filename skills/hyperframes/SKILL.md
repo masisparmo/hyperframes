@@ -45,9 +45,12 @@ Studio edits the tags you write.
 ## Work loop
 
 - An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
+- **First video in a session:** the setup check (`references/setup.md`), so a missing FFmpeg shows up now and not at the render.
+- **A video as reference** (a file or a link): settle whether it is a style guide, a source of content, or both, then `references/video-reference.md`: `STYLE.md` for style, `SOURCE.md` for content. Style means its grammar on the person's own topic, never a copy.
 - **Made from a source** (an article or link, PDF, Word, PowerPoint, Excel, text, Markdown, a YouTube video; one or several): read all of it first and write `SOURCE.md` (`references/sources.md`), before the concept. Never plan from the title, a search snippet or memory.
 - A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then, with a voiceover, the script stop below. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
 - **Any video with a voiceover, short ones included:** write the full script to `SCRIPT.md`, show it, and stop until the person approves it, before any voice, scene or animation (`references/script-approval.md`). Only their clear "go straight through" skips this stop; asking for the file does not.
+- Scenes in place: `node <SKILLS>/hyperframes/scripts/local-libs.mjs <dir>` copies GSAP and other CDN libraries into the project, so the render needs no internet.
 - After your last edit: `npx hyperframes check --json`; fix every error, weigh every warning. A film: `npx hyperframes snapshot --review` and `references/review.md`, ending in `REVIEW.md`. A small edit: snapshot what you changed (`--at`, `--range`, `--composition`) and look before you reply.
 - Render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass; otherwise stop at the preview and wait.
 
@@ -63,9 +66,10 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 
 | The request | Read |
 | --- | --- |
-| A video to copy or remake | `/reverse-any-video` |
+| A video to copy or remake frame for frame | `/reverse-any-video` |
 | An episode in a proven style | `/style-sampling` |
-| Another film's style on a new topic | `references/look.md` |
+| Another video's style on a new topic, or its content | `references/video-reference.md`, `references/look.md` |
+| Node.js, FFmpeg or Chrome missing; a blocked CDN | `references/setup.md` |
 | Launch, promo, feature | `references/types/launch.md` |
 | Explainer, tutorial | `references/types/explainer.md` |
 | Music video | `references/types/music.md` |

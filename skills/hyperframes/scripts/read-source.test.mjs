@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateRawSync } from "node:zlib";
-import { decodeText, openZip, readDocx, readFile, readPptx, readXlsx, readYoutube, youtubeId, YOUTUBE_MODEL } from "./read-source.mjs";
+import { decodeText, openZip, readDocx, readFile, readPptx, readXlsx, readYoutube, youtubeId, GEMINI_MODEL } from "./read-source.mjs";
 
 function zip(files) {
   const parts = [];
@@ -112,7 +112,7 @@ test("YouTube: sends the link to Gemini, never leaks the key, never invents", as
     if (url.includes("oembed")) return Response.json({ title: "Judul", author_name: "Kanal" });
     const body = JSON.parse(o.body);
     assert.equal(url, "https://generativelanguage.googleapis.com/v1beta/interactions");
-    assert.equal(body.model, YOUTUBE_MODEL);
+    assert.equal(body.model, GEMINI_MODEL);
     assert.deepEqual(body.input[1], { type: "video", uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg" });
     return gemini();
   };

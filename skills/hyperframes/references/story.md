@@ -6,7 +6,7 @@ Skip it for an edit to an existing project, captions or overlays on footage, and
 
 ## 1. The one thing
 
-With a source, it comes from `SOURCE.md` (`sources.md`), written first.
+With a source, it comes from `SOURCE.md` (`sources.md`), written first. With a style reference, the look and the pace of all three storylines come from `STYLE.md` (`video-reference.md`).
 
 - **What it is**, in one line: "You can now …" for a launch, the one idea the viewer must understand for an explainer, what changed and why it matters for a pull request. A whole release ("2.0", "what's new") is not one thing: take its headline.
 - **The one thing to remember** after the film ends, in the viewer's words, not the brand slogan.

@@ -8,4 +8,8 @@ Local change: every video with a voiceover stops for the person's approval of th
 
 Local change: a video can be made from a web article, PDF, Word, PowerPoint, Excel, text, Markdown or YouTube video. `skills/hyperframes/scripts/read-source.mjs` reads the files and `skills/hyperframes/references/sources.md` holds the steps. YouTube links are read with Gemini and `GEMINI_API_KEY`.
 
+Local change: a reference video is read as a style guide (`STYLE.md`), as content (`SOURCE.md`) or both, with `skills/hyperframes/scripts/study-video.mjs` and `references/video-reference.md`. The approach (look at key frames first, keep measured apart from guessed, cite times) was inspired by [rea-video](https://github.com/JuneYaooo/rea-video) (Apache 2.0); no code was taken from it.
+
+Local change: `skills/hyperframes/references/setup.md` checks Node.js, FFmpeg and Chrome first, and `scripts/local-libs.mjs` keeps GSAP and other libraries inside the project.
+
 Rendering needs Node.js 22.19+ and FFmpeg.
