@@ -1,0 +1,26 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "hyperframes",
+  "version": "0.10.7",
+  "description": "Make videos by chatting with an AI agent: concept, script approval, Gemini TTS voiceover, 51 animation styles, animation and MP4 rendering with HyperFrames. A modified edition of HeyGen's HyperFrames skills.",
+  "author": {
+    "name": "masisparmo",
+    "url": "https://github.com/masisparmo"
+  },
+  "homepage": "https://github.com/masisparmo/hyperframes",
+  "repository": "https://github.com/masisparmo/hyperframes",
+  "license": "Apache-2.0",
+  "displayName": "HyperFrames (masisparmo edition)",
+  "category": "developer-tools",
+  "keywords": [
+    "video",
+    "animation",
+    "voiceover",
+    "gemini-tts",
+    "captions",
+    "motion-graphics",
+    "explainer",
+    "mp4"
+  ],
+  "skills": "./skills/"
+}

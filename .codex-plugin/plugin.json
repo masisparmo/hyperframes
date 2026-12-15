@@ -1,0 +1,40 @@
+{
+  "name": "hyperframes",
+  "version": "0.10.7",
+  "description": "Make videos by chatting with an AI agent: concept, script approval, Gemini TTS voiceover, 51 animation styles, animation and MP4 rendering with HyperFrames. A modified edition of HeyGen's HyperFrames skills.",
+  "author": {
+    "name": "masisparmo",
+    "url": "https://github.com/masisparmo"
+  },
+  "homepage": "https://github.com/masisparmo/hyperframes",
+  "repository": "https://github.com/masisparmo/hyperframes",
+  "license": "Apache-2.0",
+  "keywords": [
+    "video",
+    "animation",
+    "voiceover",
+    "gemini-tts",
+    "captions",
+    "motion-graphics",
+    "explainer",
+    "mp4"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "HyperFrames (masisparmo edition)",
+    "shortDescription": "Make videos by chatting",
+    "longDescription": "Make videos by chatting with an AI agent: concept, script approval, Gemini TTS voiceover, 51 animation styles, animation and MP4 rendering with HyperFrames. A modified edition of HeyGen's HyperFrames skills.",
+    "developerName": "masisparmo",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/masisparmo/hyperframes",
+    "defaultPrompt": [
+      "Make a 30-second video with style-gallery no. 24 (papercut)",
+      "Make a 45-second explainer from this PDF",
+      "Use this video as a style guide only"
+    ]
+  }
+}

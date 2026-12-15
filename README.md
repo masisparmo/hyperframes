@@ -6,7 +6,7 @@
 
 ## English
 
-Make videos by chatting with Claude. You bring a topic, a document or a reference video; Claude proposes concepts, writes the script, waits for your approval, records the voiceover with Gemini TTS, animates it and renders an MP4.
+Make videos by chatting with Claude, or another AI agent that supports skills. You bring a topic, a document or a reference video; Claude proposes concepts, writes the script, waits for your approval, records the voiceover with Gemini TTS, animates it and renders an MP4.
 
 This is a slim, modified package of the skills from [HyperFrames by HeyGen](https://github.com/heygen-com/hyperframes) (Apache 2.0). It is not an official HeyGen release.
 
@@ -37,6 +37,22 @@ claude plugin install hyperframes@hyperframes
 Updating: sync the marketplace, then remove and reinstall the plugin. The version number follows the HyperFrames release it runs, so a change here may not show up as an update by itself.
 
 If you also have the official HyperFrames plugin, keep only one of the two installed.
+
+#### Other AI apps
+
+The skills use the open `SKILL.md` format, so they are not tied to Claude. The app must be able to run programs on your computer (Node.js, FFmpeg, Chrome).
+
+| App | How to install |
+| --- | --- |
+| **Antigravity** | In your project folder: `npx skills add masisparmo/hyperframes`, choose **all nine skills** and **Antigravity**. By hand: copy the contents of `skills/` into `.agents/skills/` |
+| **Gemini CLI** | `gemini extensions install https://github.com/masisparmo/hyperframes` |
+| **Codex** | `npx skills add masisparmo/hyperframes`, choose **all nine skills** and **Codex**. Or as a plugin: `codex plugin marketplace add masisparmo/hyperframes`, then install it from the plugin directory |
+| **ChatGPT desktop app** | Add `masisparmo/hyperframes` as a marketplace under **Plugins**, install it, and work in **Codex** mode. Depends on your plan |
+| **Cursor** | Copy this repository to `~/.cursor/plugins/local/hyperframes` and reload |
+
+Start a new conversation afterwards. Install all nine skills together, because they call each other. The web chats of ChatGPT and Gemini are not a good fit: they cannot run the render on your computer.
+
+This edition is made and tested with Claude. In the other apps the installation files are provided but not yet tested, and how strictly the approval steps are followed depends on the model.
 
 ### Requirements
 
@@ -103,7 +119,7 @@ Say "go straight through, no approval" to skip the stops.
 
 ### For maintainers
 
-- Do not change `version` in `.claude-plugin/plugin.json` freely. It decides which HyperFrames release is downloaded from npm, so it must be a published one.
+- `version` must be the same in all five plugin files (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`, `gemini-extension.json`). Do not change it freely: it decides which HyperFrames release is downloaded from npm, so it must be a published one.
 - The full original repository, as it was before slimming down, is on the branch [`arsip-lengkap`](https://github.com/masisparmo/hyperframes/tree/arsip-lengkap).
 - Main additions, all in `skills/hyperframes`: `references/script-approval.md`, `sources.md`, `video-reference.md`, `style-catalog.md`, `setup.md`; `scripts/read-source.mjs`, `study-video.mjs`, `style.mjs`, `add-font.mjs`, `local-libs.mjs`; `assets/style-catalog.json`. The Gemini default and the manual voiceover (`audio/scripts/manual-vo.mjs`) are in `skills/media-use`.
 - Tests: `node --test skills/hyperframes/scripts/*.test.mjs`. Two tests in `literal-media-paths.test.mjs` fail here because they compare with source code that only the full repository has.
@@ -118,7 +134,7 @@ The way reference videos are studied (look at key frames first, keep measured ap
 
 ## Bahasa Indonesia
 
-Buat video cukup dengan mengobrol bersama Claude. Anda memberi topik, dokumen, atau video acuan. Claude menawarkan konsep, menulis naskah, menunggu persetujuan Anda, membuat VO dengan Gemini TTS, menganimasikannya, lalu merender MP4.
+Buat video cukup dengan mengobrol bersama Claude, atau agen AI lain yang mendukung skill. Anda memberi topik, dokumen, atau video acuan. Claude menawarkan konsep, menulis naskah, menunggu persetujuan Anda, membuat VO dengan Gemini TTS, menganimasikannya, lalu merender MP4.
 
 Repo ini adalah versi ramping dan dimodifikasi dari skill [HyperFrames buatan HeyGen](https://github.com/heygen-com/hyperframes) (Apache 2.0). Ini bukan rilis resmi HeyGen.
 
@@ -149,6 +165,22 @@ claude plugin install hyperframes@hyperframes
 Memperbarui: sync marketplace-nya, lalu hapus dan pasang lagi plugin. Nomor versinya mengikuti rilis HyperFrames yang dipakai, jadi perubahan di repo ini belum tentu terdeteksi otomatis sebagai pembaruan.
 
 Kalau Anda juga memasang plugin HyperFrames resmi, pakai salah satu saja.
+
+#### Aplikasi AI lain
+
+Skill ini memakai format terbuka `SKILL.md`, jadi tidak terikat ke Claude. Aplikasinya harus bisa menjalankan program di komputer Anda (Node.js, FFmpeg, Chrome).
+
+| Aplikasi | Cara memasang |
+| --- | --- |
+| **Antigravity** | Di folder proyek: `npx skills add masisparmo/hyperframes`, pilih **kesembilan skill** dan **Antigravity**. Cara manual: salin isi folder `skills/` ke `.agents/skills/` |
+| **Gemini CLI** | `gemini extensions install https://github.com/masisparmo/hyperframes` |
+| **Codex** | `npx skills add masisparmo/hyperframes`, pilih **kesembilan skill** dan **Codex**. Atau sebagai plugin: `codex plugin marketplace add masisparmo/hyperframes`, lalu pasang dari direktori plugin |
+| **Aplikasi desktop ChatGPT** | Tambahkan `masisparmo/hyperframes` sebagai marketplace di menu **Plugins**, pasang, lalu pakai mode **Codex**. Tergantung paket Anda |
+| **Cursor** | Salin repo ini ke `~/.cursor/plugins/local/hyperframes`, lalu muat ulang |
+
+Setelah itu mulai percakapan baru. Pasang kesembilan skill sekaligus karena saling memanggil. Chat web ChatGPT dan Gemini kurang cocok, karena tidak bisa merender di komputer Anda.
+
+Edisi ini dibuat dan diuji dengan Claude. Untuk aplikasi lain, file pemasangannya sudah disediakan tetapi belum diuji, dan kepatuhan pada tahap persetujuan bergantung pada modelnya.
 
 ### Yang dibutuhkan
 
@@ -217,7 +249,7 @@ Katakan "langsung buat saja, tanpa persetujuan" kalau ingin melewati tahap berhe
 
 ### Untuk pengelola repo
 
-- Jangan mengubah `version` di `.claude-plugin/plugin.json` sembarangan. Angka itu menentukan rilis HyperFrames yang diunduh dari npm, jadi harus versi yang sudah dirilis.
+- `version` harus sama di kelima file plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json`, `gemini-extension.json`). Jangan mengubahnya sembarangan. Angka itu menentukan rilis HyperFrames yang diunduh dari npm, jadi harus versi yang sudah dirilis.
 - Isi lengkap repo sebelum dirampingkan ada di branch [`arsip-lengkap`](https://github.com/masisparmo/hyperframes/tree/arsip-lengkap).
 - Tambahan utama, semuanya di `skills/hyperframes`: `references/script-approval.md`, `sources.md`, `video-reference.md`, `style-catalog.md`, `setup.md`; `scripts/read-source.mjs`, `study-video.mjs`, `style.mjs`, `add-font.mjs`, `local-libs.mjs`; `assets/style-catalog.json`. Pengaturan Gemini dan VO manual (`audio/scripts/manual-vo.mjs`) ada di `skills/media-use`.
 - Tes: `node --test skills/hyperframes/scripts/*.test.mjs`. Dua tes di `literal-media-paths.test.mjs` gagal di sini karena membandingkan dengan kode sumber yang hanya ada di repo lengkap.
