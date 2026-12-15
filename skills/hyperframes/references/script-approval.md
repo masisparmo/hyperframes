@@ -34,7 +34,7 @@ Show the whole script in your reply, not only a link to the file, and ask once: 
 
 - **Approval** is the person's own clear yes to this script ("setuju", "oke lanjut", "approve"). Picking a storyline is not approval of a script that was not written yet; nor is silence, or a question.
 - **Notes:** change only what they named, show the changed rows, and stop again.
-- **Approved:** set `Status: APPROVED <date>` in `SCRIPT.md`. Copy the VO column word for word into `audio_request.json`, one line per scene.
+- **Approved:** set `Status: APPROVED <date>` in `SCRIPT.md`. Copy the VO column word for word into `audio_request.json`, one line per scene. No Gemini key: the person can make the voice by hand and upload the `.wav` files (`/media-use`, `audio/references/manual-vo.md`).
 - **After approval** the words are locked. If a take runs long or a word is misread, propose the new wording and get a yes before voicing it. A pronunciation respelling that sounds the same needs no new yes.
 
 When the concept step also applies, it keeps its own stop. Do not merge the two unless the person asks for both at once.

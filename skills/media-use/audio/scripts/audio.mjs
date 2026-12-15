@@ -176,7 +176,9 @@ if (only.has("tts") && lines.length) {
     if (!made.ok) return made;
     try {
       const given = parseWords(line.words);
-      return { ok: true, words: given && scaleWords(given, speed), source: "recording" };
+      // A take the person made by hand in Google AI Studio is still an AI voice in the credits.
+      const source = line.source === "gemini" ? "gemini" : "recording";
+      return { ok: true, words: given && scaleWords(given, speed), source };
     } catch (e) {
       return { ok: false, error: e.message };
     }

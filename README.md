@@ -16,6 +16,7 @@ This is a slim, modified package of the skills from [HyperFrames by HeyGen](http
 | --- | --- |
 | **Fits Claude** | Only the nine skills and the plugin settings, about 360 files instead of 11,000, so Claude can sync the repository |
 | **Gemini voiceover** | `gemini-3.8-flash-tts` is the default voice, Bahasa Indonesia included. HeyGen, ElevenLabs and Kokoro still work when you name them |
+| **Voiceover without a key** | No Gemini key? Claude writes a guide with the speaker, style and text to paste into Google AI Studio. You upload the `.wav` files and it carries on from there |
 | **Script approval** | Every video with a voiceover stops at `SCRIPT.md` until you approve the words |
 | **Your own sources** | Web articles, PDF, Word, PowerPoint, Excel, text, Markdown and YouTube become `SOURCE.md`, with a page, cell or time for each fact |
 | **Reference videos** | Use a video as a style guide (`STYLE.md`), as content, or both. It takes the style, not the footage |
@@ -53,6 +54,8 @@ If you also have the official HyperFrames plugin, keep only one of the two insta
   ```
 
   Never commit that file or paste the key into a chat.
+
+  Without a key you can still make the voiceover by hand in Google AI Studio: Claude prepares the guide, you upload the `.wav` files.
 
 In a Claude cloud session, allow `generativelanguage.googleapis.com` in claude.ai under **Settings → Capabilities**.
 
@@ -102,7 +105,7 @@ Say "go straight through, no approval" to skip the stops.
 
 - Do not change `version` in `.claude-plugin/plugin.json` freely. It decides which HyperFrames release is downloaded from npm, so it must be a published one.
 - The full original repository, as it was before slimming down, is on the branch [`arsip-lengkap`](https://github.com/masisparmo/hyperframes/tree/arsip-lengkap).
-- Main additions, all in `skills/hyperframes`: `references/script-approval.md`, `sources.md`, `video-reference.md`, `style-catalog.md`, `setup.md`; `scripts/read-source.mjs`, `study-video.mjs`, `style.mjs`, `add-font.mjs`, `local-libs.mjs`; `assets/style-catalog.json`. The Gemini default is in `skills/media-use`.
+- Main additions, all in `skills/hyperframes`: `references/script-approval.md`, `sources.md`, `video-reference.md`, `style-catalog.md`, `setup.md`; `scripts/read-source.mjs`, `study-video.mjs`, `style.mjs`, `add-font.mjs`, `local-libs.mjs`; `assets/style-catalog.json`. The Gemini default and the manual voiceover (`audio/scripts/manual-vo.mjs`) are in `skills/media-use`.
 - Tests: `node --test skills/hyperframes/scripts/*.test.mjs`. Two tests in `literal-media-paths.test.mjs` fail here because they compare with source code that only the full repository has.
 
 ### License and credits
@@ -125,6 +128,7 @@ Repo ini adalah versi ramping dan dimodifikasi dari skill [HyperFrames buatan He
 | --- | --- |
 | **Pas untuk Claude** | Hanya berisi sembilan skill dan pengaturan plugin, sekitar 360 file, bukan 11.000, sehingga bisa disinkronkan ke Claude |
 | **VO Gemini** | `gemini-3.8-flash-tts` menjadi suara utama, termasuk untuk bahasa Indonesia. HeyGen, ElevenLabs, dan Kokoro tetap bisa dipakai kalau Anda menyebutnya |
+| **VO tanpa API key** | Tidak punya key Gemini? Claude menyiapkan panduan berisi pembicara, style, dan teks untuk ditempel di Google AI Studio. Anda upload file `.wav`-nya, lalu Claude melanjutkan |
 | **Persetujuan naskah** | Setiap video dengan VO berhenti di `SCRIPT.md` sampai Anda menyetujui kalimatnya |
 | **Sumber milik Anda** | Artikel web, PDF, Word, PowerPoint, Excel, teks, Markdown, dan YouTube dirangkum ke `SOURCE.md`, lengkap dengan halaman, sel, atau menit asal tiap fakta |
 | **Video acuan** | Video bisa menjadi panduan gaya (`STYLE.md`), sumber isi, atau keduanya. Yang diambil gayanya, bukan cuplikannya |
@@ -164,6 +168,8 @@ Kalau Anda juga memasang plugin HyperFrames resmi, pakai salah satu saja.
   ```
 
   Jangan pernah mengunggah file itu ke GitHub atau menempel key di chat.
+
+  Tanpa key, VO tetap bisa dibuat manual di Google AI Studio: Claude menyiapkan panduannya, Anda upload file `.wav`-nya.
 
 Kalau berjalan di cloud Claude, izinkan `generativelanguage.googleapis.com` di claude.ai, menu **Settings → Capabilities**.
 
@@ -213,7 +219,7 @@ Katakan "langsung buat saja, tanpa persetujuan" kalau ingin melewati tahap berhe
 
 - Jangan mengubah `version` di `.claude-plugin/plugin.json` sembarangan. Angka itu menentukan rilis HyperFrames yang diunduh dari npm, jadi harus versi yang sudah dirilis.
 - Isi lengkap repo sebelum dirampingkan ada di branch [`arsip-lengkap`](https://github.com/masisparmo/hyperframes/tree/arsip-lengkap).
-- Tambahan utama, semuanya di `skills/hyperframes`: `references/script-approval.md`, `sources.md`, `video-reference.md`, `style-catalog.md`, `setup.md`; `scripts/read-source.mjs`, `study-video.mjs`, `style.mjs`, `add-font.mjs`, `local-libs.mjs`; `assets/style-catalog.json`. Pengaturan Gemini ada di `skills/media-use`.
+- Tambahan utama, semuanya di `skills/hyperframes`: `references/script-approval.md`, `sources.md`, `video-reference.md`, `style-catalog.md`, `setup.md`; `scripts/read-source.mjs`, `study-video.mjs`, `style.mjs`, `add-font.mjs`, `local-libs.mjs`; `assets/style-catalog.json`. Pengaturan Gemini dan VO manual (`audio/scripts/manual-vo.mjs`) ada di `skills/media-use`.
 - Tes: `node --test skills/hyperframes/scripts/*.test.mjs`. Dua tes di `literal-media-paths.test.mjs` gagal di sini karena membandingkan dengan kode sumber yang hanya ada di repo lengkap.
 
 ### Lisensi dan kredit
