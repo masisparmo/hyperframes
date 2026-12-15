@@ -115,9 +115,9 @@ test("Flash-Lite and GOOGLE_API_KEY work without a Gemini key", async (t) => {
   assert.equal(result.ok, true);
 });
 
-test("Gemini remains opt-in even with a key and preserves explicitly chosen voices", async (t) => {
+test("Gemini is the default with a key and preserves explicitly chosen voices", async (t) => {
   fixture(t);
-  assert.notEqual(pickProvider(), "gemini");
+  assert.equal(pickProvider(), "gemini");
   assert.equal(
     await resolveVoiceId({ provider: "gemini", userVoice: "voice_custom" }),
     "voice_custom",

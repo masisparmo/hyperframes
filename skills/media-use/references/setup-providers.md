@@ -44,7 +44,7 @@ in `references/operations.md`).
 | bgm       | heygen catalog HyperFrames-authenticated path; a host app's own music tools come first                                                                                                       |
 | sfx       | Openverse (CC0 / CC BY, no account), bundled library offline; a host app's own sound tools come first                                                                                        |
 | image     | heygen search HyperFrames-authenticated path; optional local mflux; codex `image_gen` upsell                                                                                                 |
-| voice     | heygen tts HyperFrames-authenticated path; optional local **Kokoro** (free, on-device)                                                                                                       |
+| voice     | **Gemini TTS** (`gemini-3.8-flash-tts`, `GEMINI_API_KEY`) through `audio/scripts/audio.mjs` first; heygen tts HyperFrames-authenticated path; optional local **Kokoro** (free, on-device)                                                                                                       |
 | icon      | heygen asset search HyperFrames-authenticated path                                                                                                                                           |
 | logo      | theSVG (thesvg.org), then GitHub org avatar, then domain favicon (all free)                                                                                                                  |
 | grade/lut | local core-preset map, params/CDN look index, deterministic `buildCube` fallback                                                                                                             |

@@ -4,6 +4,8 @@
 `--provider` or `--words` flag. For HeyGen audio plus word timestamps, use the
 bundled `heygen-tts.mjs` script below.
 
+> **Gemini is the default voiceover provider here.** Go to [Gemini narration](#gemini-narration); the Preflight below is only for when the person chooses HeyGen or Kokoro.
+>
 > **Run the Preflight first — no credential is not a green light to silently use the local voice.** Before generating a voiceover, complete the sign-in **Preflight** (see `../../SKILL.md` → Preflight): run `npx hyperframes auth status`, recommend signing in, and **STOP for the user's choice** (sign in for HeyGen voices, or continue offline with local Kokoro). This applies to a one-off "generate a voiceover" request just as much as inside a full workflow.
 
 ## Narrating a HyperFrames docs video
@@ -36,9 +38,8 @@ Use another voice only for a documented reason, and write the reason down.
 
 ## Available routes
 
-Gemini is an explicit alternative to the automatic provider order below. A
-request to use Gemini already chooses the provider; do not redirect that user
-to HeyGen sign-in. Read the Gemini section for its credential requirement.
+Gemini comes before the order below whenever its credential is set. Do not
+redirect a person using Gemini to HeyGen sign-in. Read the Gemini section for its credential requirement.
 
 | Order | Provider          | Env trigger                                                               | Voice IDs                                                                                  | Word timestamps                           | Audio format         |
 | ----- | ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------------- |
@@ -117,7 +118,7 @@ node <SKILL_DIR>/audio/scripts/heygen-voice.mjs delete <voice_id>
 | Best voice quality + word timestamps in one call          | **HeyGen**                                                |
 | Drop-in cloud TTS, big voice catalog                      | **ElevenLabs**                                            |
 | Offline, no API key, fast iteration                       | **Kokoro**                                                |
-| Directed delivery with Gemini prebuilt or custom voices   | **Gemini** (explicit selection; transcription for timing) |
+| Directed delivery with Gemini prebuilt or custom voices   | **Gemini** (default; transcription for timing) |
 | Non-English multilingual with deterministic phonemization | **Kokoro** (`ef_dora`, `jf_alpha`, `zf_xiaobei`, …)       |
 
 ## Gemini narration
@@ -151,6 +152,21 @@ Save this as `audio_request.json` in the project:
   "lines": [
     { "id": "intro", "text": "Every word has a moment. Let the picture follow the voice." }
   ],
+  "bgm": { "mode": "none" }
+}
+```
+
+For Bahasa Indonesia, set `lang` to `id` (English timing otherwise uses an
+English-only model) and write the text as it should be spoken:
+
+```json
+{
+  "provider": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voice": "Kore",
+  "lang": "id",
+  "style": "Narator ramah, bahasa Indonesia sehari-hari, tempo sedang, artikulasi jelas.",
+  "lines": [{ "id": "pembuka", "text": "Halo! Hari ini kita belajar hal baru." }],
   "bgm": { "mode": "none" }
 }
 ```

@@ -45,7 +45,8 @@ export function elevenlabsAvailable() {
   return r.status === 0;
 }
 
-// First available provider wins; an explicit choice is honored (and validated).
+// Gemini comes first when a Gemini credential is set (local customization); then the first
+// available provider wins; an explicit choice is honored (and validated).
 export function pickProvider(userProvider) {
   if (userProvider) {
     if (!["heygen", "elevenlabs", "kokoro", "gemini"].includes(userProvider))
@@ -61,6 +62,7 @@ export function pickProvider(userProvider) {
     if (userProvider === "elevenlabs") noteProjectElevenLabsKey();
     return userProvider;
   }
+  if (geminiConfigured()) return "gemini";
   if (heygenAvailable()) return "heygen";
   if (!elevenlabsAvailable()) return "kokoro";
   noteProjectElevenLabsKey();
