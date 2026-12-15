@@ -6,6 +6,8 @@ Skip it for an edit to an existing project, captions or overlays on footage, and
 
 ## 1. The one thing
 
+With a source, it comes from `SOURCE.md` (`sources.md`), written first.
+
 - **What it is**, in one line: "You can now …" for a launch, the one idea the viewer must understand for an explainer, what changed and why it matters for a pull request. A whole release ("2.0", "what's new") is not one thing: take its headline.
 - **The one thing to remember** after the film ends, in the viewer's words, not the brand slogan.
 - **One viewer doing one real task**, from the moment they need it to the result. That task is the spine, and one real piece of data (a query, a file, a prompt, a number) travels through it from the hook to the payoff. An explainer's spine is one concrete example worked through.

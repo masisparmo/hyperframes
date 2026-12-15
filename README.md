@@ -6,4 +6,6 @@ Local change: voiceovers use Google Gemini TTS (`gemini-3.8-flash-tts`) by defau
 
 Local change: every video with a voiceover stops for the person's approval of the full script (`SCRIPT.md`) before any voice or animation is made. See `skills/hyperframes/references/script-approval.md`.
 
+Local change: a video can be made from a web article, PDF, Word, PowerPoint, Excel, text, Markdown or YouTube video. `skills/hyperframes/scripts/read-source.mjs` reads the files and `skills/hyperframes/references/sources.md` holds the steps. YouTube links are read with Gemini and `GEMINI_API_KEY`.
+
 Rendering needs Node.js 22.19+ and FFmpeg.

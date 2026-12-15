@@ -2,7 +2,7 @@
 
 Every video with a voiceover, short ones included, stops here once. A new voice take costs quota and moves every timing after it, so the words are settled while they are still text.
 
-Order: concept (`story.md`) → **script, stop** → voice (`/media-use`) → `SPEC.md`, scenes and motion → checks → preview, stop → render.
+Order: source, if any (`sources.md`) → concept (`story.md`) → **script, stop** → voice (`/media-use`) → `SPEC.md`, scenes and motion → checks → preview, stop → render.
 
 ## Write `SCRIPT.md`
 
@@ -16,13 +16,14 @@ Durasi: ±<seconds> dtk (<n> kata) · Format: <W>x<H> · Bahasa: <lang>
 Suara: <provider, model, voice> · Gaya: <delivery in one line>
 Pesan utama: <the one thing to remember>
 
-| # | Waktu | VO (dibacakan persis) | Teks di layar | Visual | Musik / efek |
-| - | ----- | --------------------- | ------------- | ------ | ------------ |
-| 1 | 0–4 dtk | … | … | … | … |
+| # | Waktu | VO (dibacakan persis) | Teks di layar | Visual | Musik / efek | Sumber |
+| - | ----- | --------------------- | ------------- | ------ | ------------ | ------ |
+| 1 | 0–4 dtk | … | … | … | … | F1 |
 ```
 
 - The VO column holds the exact words the voice will read and nothing else: no directions, with numbers, abbreviations and foreign names spelled the way they should sound.
 - Time it from the word count, about 2.2 words a second (`film.md`), and call it an estimate; the real take sets the final timing.
+- **Sumber** holds the fact numbers from `SOURCE.md` that the row relies on (`F1, F3`), or `–` for a row that claims nothing. Drop the column when the video has no source.
 - Text on screen is short and does not repeat the VO sentence word for word.
 - Mark any fact, number or name the person did not give and you could not trace to a source with `[cek]`, and list these under the table.
 

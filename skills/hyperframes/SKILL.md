@@ -45,6 +45,7 @@ Studio edits the tags you write.
 ## Work loop
 
 - An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
+- **Made from a source** (an article or link, PDF, Word, PowerPoint, Excel, text, Markdown, a YouTube video; one or several): read all of it first and write `SOURCE.md` (`references/sources.md`), before the concept. Never plan from the title, a search snippet or memory.
 - A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then, with a voiceover, the script stop below. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
 - **Any video with a voiceover, short ones included:** write the full script to `SCRIPT.md`, show it, and stop until the person approves it, before any voice, scene or animation (`references/script-approval.md`). Only their clear "go straight through" skips this stop; asking for the file does not.
 - After your last edit: `npx hyperframes check --json`; fix every error, weigh every warning. A film: `npx hyperframes snapshot --review` and `references/review.md`, ending in `REVIEW.md`. A small edit: snapshot what you changed (`--at`, `--range`, `--composition`) and look before you reply.
@@ -73,6 +74,7 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | 3D, simulation, generative | `references/types/3d.md` |
 | Character, mascot, story short | `references/types/character.md` |
 | A real place or map; a website, PR or script; kinetic type | `references/film.md` |
+| An article, PDF, Office file, text or YouTube video as the source | `references/sources.md` |
 | Any voiceover: script and approval | `references/script-approval.md` |
 | Captions; cards over a talking head | `references/captions.md`; `references/overlays.md` |
 | Motion: eases, titles, cuts, punch-ins, speed, holds | `references/motion.md` |
