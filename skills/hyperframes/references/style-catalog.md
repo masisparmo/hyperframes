@@ -1,6 +1,6 @@
-# Style catalogue — 51 animation styles, 14 video types
+# Style Gallery — 51 animation styles, 14 video types
 
-The person picks by eye, you build from numbers. Each style has a sample video in the gallery, **http://styleanimasi.isparmo.com**, and a recipe measured from that sample in this skill. The skill never needs the gallery to be reachable.
+The person picks by eye, you build from numbers. Each style has a sample video in the **Style Gallery**, **http://styleanimasi.isparmo.com**, and a recipe measured from that sample in this skill. The skill never needs the gallery to be reachable.
 
 ```bash
 node "<SKILLS>/hyperframes/scripts/style.mjs" --types          # video types and their styles
@@ -11,7 +11,7 @@ node "<SKILLS>/hyperframes/scripts/style.mjs" --list           # all styles, one
 
 ## Choosing
 
-1. **The person named a style or a number** ("pakai papercut", "style nomor 24", a prompt copied from the gallery with `/vimo-maker`): take it. Names such as `kurzgesagt`, `zach-d-films`, `dan-koe` and `minecraft` still work; in what you write and deliver, use the neutral name the script prints. `kinetic-typography` is two styles: ask which, 5 (dark) or 34 (colour fields).
+1. **The person named a style or a number** ("pakai papercut", "style nomor 24", or the gallery's own prompt "Buat video pakai style-gallery no. 24 (papercut)"): take it. Names such as `kurzgesagt`, `zach-d-films`, `dan-koe` and `minecraft` still work; in what you write and deliver, use the neutral name the script prints. `kinetic-typography` is two styles: ask which, 5 (dark) or 34 (colour fields).
 2. **No style named, and no brand, `DESIGN.md` or reference video:** settle the video type from the material, then offer **three** styles that suit it, different from each other, your pick first with the reason in one clause, and the gallery link to see them move. This goes in the same message as the storylines, not as an extra stop. They may also ask for a style of their own: the catalogue is a help, not a limit.
 3. **A brand or reference video exists:** it decides colour and type. A catalogue style can still give the way of drawing and moving.
 4. They asked for no stops: take your pick and say which.

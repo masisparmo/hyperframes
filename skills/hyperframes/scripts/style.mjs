@@ -14,8 +14,9 @@ const key = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
 // By number, name or an older name. A name that two styles share returns both.
 export function findStyles(query) {
-  const q = key(query);
-  const no = /^(?:no|nomor)?(\d+)$/.exec(q);
+  // The gallery's prompt: "style-gallery no. 24 (papercut)". The number decides.
+  const q = key(query).replace(/^(?:pakai)?(?:stylegallery|style)(?=.)/, "");
+  const no = /^(?:no|nomor)?(\d+)/.exec(q);
   if (no) return catalog.styles.filter((s) => s.no === Number(no[1]));
   const exact = catalog.styles.filter((s) => key(s.name) === q || s.aliases.some((a) => key(a) === q));
   return exact.length || q.length < 3 ? exact : catalog.styles.filter((s) => [s.name, ...s.aliases].some((n) => key(n).includes(q)));

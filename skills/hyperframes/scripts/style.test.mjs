@@ -19,6 +19,8 @@ test("the catalogue is whole: 51 numbered styles with full recipes, types point 
 
 test("styles are found by number, name and gallery name; a shared name asks", () => {
   assert.equal(findStyles("nomor 24")[0].name, "papercut");
+  assert.equal(findStyles("style-gallery no. 24 (papercut)")[0].name, "papercut");
+  assert.equal(findStyles("style-gallery papercut")[0].no, 24);
   assert.equal(findStyles("Dan Koe")[0].name, "pohon-garis");
   assert.equal(findStyles("kurzgesagt")[0].no, 20);
   assert.deepEqual(findStyles("kinetic-typography").map((s) => s.no), [5, 34]);
