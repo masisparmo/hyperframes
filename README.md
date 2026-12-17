@@ -10,6 +10,8 @@ Make videos by chatting with an AI agent such as Claude. Give it a topic, a docu
 
 This is a modified, slimmed-down edition of the [HyperFrames skills by HeyGen](https://github.com/heygen-com/hyperframes). It is not an official HeyGen release.
 
+**Current version:** based on HyperFrames 0.10.46, December 2026.
+
 ### Quick start
 
 1. **Install the plugin.** In the Claude desktop app: **Customize → Plugins → Add marketplace**, enter `masisparmo/hyperframes`, then install **hyperframes**.
@@ -57,6 +59,8 @@ Gemini TTS (`gemini-3.8-flash-tts`) is the default, Bahasa Indonesia included.
 
 - **What leaves your computer:** the script's words go to Google for the voiceover, unless you record your own. YouTube links go to Gemini, and a video's sound only after you agree.
 - **AI plan quota:** how much is left is shown at the start, before the render and at the end. The first time, you are asked for permission, because it reads your AI app's sign-in on your computer and asks only that provider. Works with Claude Code, Codex and Grok sign-ins; elsewhere it may show as unknown.
+- **The preview opens your browser** by itself the first time you use it in a project. After that you get a link.
+- **Your preferences can be remembered:** say "always use blue" and it is kept on your computer for the next videos. Ask to see the list or to remove an item.
 - **YouTube** gives AI notes, not a transcript. Check numbers and quotes.
 - **TikTok and Reels links** cannot be read. Save the video from the app, when its owner allows it, and attach the file.
 - **Eight styles take longer** and look a little different from the gallery, because they are built by hand: stick-figure, kartun-3d, map-route, breakdown, low-poly, dunia-balok, vektor-antariksa, pohon-garis.
@@ -129,6 +133,8 @@ Buat video cukup dengan mengobrol bersama agen AI seperti Claude. Beri topik, do
 
 Repo ini adalah edisi modifikasi yang lebih ramping dari [skill HyperFrames buatan HeyGen](https://github.com/heygen-com/hyperframes). Ini bukan rilis resmi HeyGen.
 
+**Versi saat ini:** berbasis HyperFrames 0.10.46, Desember 2026.
+
 ### Mulai cepat
 
 1. **Pasang plugin.** Di aplikasi Claude Desktop: **Customize → Plugins → Add marketplace**, masukkan `masisparmo/hyperframes`, lalu pasang **hyperframes**.
@@ -176,6 +182,8 @@ Gemini TTS (`gemini-3.8-flash-tts`) menjadi suara utama, termasuk untuk bahasa I
 
 - **Data yang dikirim keluar:** kalimat naskah dikirim ke Google untuk VO, kecuali Anda merekam sendiri. Tautan YouTube dikirim ke Gemini, sedangkan suara video hanya setelah Anda setuju.
 - **Kuota AI:** sisa kuota ditampilkan di awal, sebelum render, dan di akhir. Pertama kali Anda dimintai izin, karena pengecekan ini membaca data login aplikasi AI di komputer Anda dan hanya bertanya ke penyedianya. Berlaku untuk login Claude Code, Codex, dan Grok; di aplikasi lain kuotanya mungkin tidak terbaca.
+- **Preview membuka browser otomatis** saat pertama kali dipakai di sebuah proyek. Setelah itu Anda cukup mendapat tautannya.
+- **Preferensi Anda bisa diingat:** katakan "selalu pakai warna biru", lalu pilihan itu disimpan di komputer Anda untuk video berikutnya. Anda bisa meminta daftarnya atau menghapus isinya.
 - **YouTube** menghasilkan catatan AI, bukan transkrip. Periksa angka dan kutipannya.
 - **Tautan TikTok dan Reels** tidak bisa dibaca. Simpan videonya lewat aplikasi, kalau pemiliknya mengizinkan, lalu lampirkan filenya.
 - **Delapan style lebih lama dibuat** dan sedikit berbeda dari galeri karena dibangun khusus: stick-figure, kartun-3d, map-route, breakdown, low-poly, dunia-balok, vektor-antariksa, pohon-garis.
@@ -245,7 +253,8 @@ Tersedia 45 dari 51 style: 31 cocok dengan galeri, 14 lebih sederhana, dan enam 
 <details>
 <summary><b>For maintainers / Untuk pengelola repo</b></summary>
 
-- **Version:** the number must be the same in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json`. It decides which HyperFrames release is downloaded from npm, so use only a published one.
+- **Version:** the number must be the same in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json`. It decides which HyperFrames release is downloaded from npm, so use only a published one. Change it in the two "Current version" lines above as well.
+- **Left out of HeyGen's version on purpose, keep it out when updating:** the community skill `agent-wrapped`, and HeyGen's wording of the plan quota check. Here the check runs at three moments, asks permission once and keeps the answer with `hyperframes memory` (`skills/hyperframes-cli/references/upgrade-info-misc.md`). Take skill text from the release tag (`v0.10.46`), not from HeyGen's `main`, which can describe commands the published engine does not have yet.
 - **Original repository:** everything from before the slimming is on the branch [`arsip-lengkap`](https://github.com/masisparmo/hyperframes/tree/arsip-lengkap).
 - **Where the additions are:** `skills/hyperframes/references` (`output-format`, `sources`, `video-reference`, `style-catalog`, `script-approval`, `setup`), `skills/hyperframes/scripts` (`read-source`, `study-video`, `style`, `add-font`, `local-libs`), `skills/hyperframes/assets/style-catalog.json`, and `skills/media-use/audio` (`references/gemini-tts`, `references/manual-vo`, `scripts/manual-vo`).
 - **Tests:** `node --test skills/hyperframes/scripts/*.test.mjs skills/media-use/audio/scripts/*.test.mjs`. Two tests in `literal-media-paths.test.mjs` fail here because they compare with source code that only the full repository has.
