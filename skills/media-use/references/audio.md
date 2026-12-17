@@ -2,8 +2,8 @@
 
 For a full audio pass (TTS voiceover + background music + sound effects in one
 shot), use the shared engine at `audio/scripts/audio.mjs`. It takes a neutral
-`audio_request.json` and writes `audio_meta.json` plus assets under
-`.media/audio/{voice,bgm,sfx}`:
+`audio_request.json` and writes `audio_meta.json` plus assets under the
+project's `assets/{voice,bgm,sfx}`, each recorded in the `.media/` ledger:
 
 ```bash
 node <SKILL_DIR>/audio/scripts/audio.mjs --request ./audio_request.json --out ./audio_meta.json
@@ -16,8 +16,9 @@ Kokoro voices and word timings by transcription run the HyperFrames CLI. Helpers
 - **Gemini narration** is the default voiceover: `provider: "gemini"` and an API key or service-account credentials. `tts_model` defaults to `gemini-3.8-flash-tts`; 3.8 Flash-Lite, 3.1 Flash Preview, and 2.5 Pro/Flash Preview TTS are also supported. `style` directs delivery; a line's style overrides the request's style. CLI overrides: `--tts-model`, `--style`. See `audio/references/gemini-tts.md` for a complete request, and `audio/references/manual-vo.md` for a voiceover made by hand without a key. With `provider` omitted or `auto`, Gemini is picked first when its credential is set, then HeyGen, ElevenLabs, Kokoro.
 - A recording made by hand in Google AI Studio carries `"source": "gemini"` beside `audio`, so the credits call it an AI voice.
 - **Output** `audio_meta.json` (id-keyed): `voice_credit` (the credits line for the voices, naming where they really came from: your recording or the vendor; use it as is), `voices[].{path,duration_s,words[]}` (word timestamps for captions), `sfx[]`, `bgm`, `total_duration_s`.
-- **HeyGen free-usage path**: HeyGen CLI auth unlocks TTS plus music retrieval; SFX come from Openverse with no account (`audio/references/sfx.md`). Local/provider-specific generators are explicit alternatives where installed; run `npx hyperframes media-use resolve --doctor` before assuming retrieval or TTS will work.
-- If BGM took the generate path (`bgm_pending: true`), run `audio/scripts/wait-bgm.mjs` before final render.
+- **Providers**: the HyperFrames sign-in (or a HeyGen API key) unlocks HeyGen TTS plus music retrieval; SFX come from Openverse with no account (`audio/references/sfx.md`). Without one, the engine falls back by itself: voices to ElevenLabs (with `$ELEVENLABS_API_KEY`) then local Kokoro, music to Lyria or local MusicGen. Pass `--provider heygen` (voices) and `--bgm-mode retrieve` (music) when that must not happen (`setup-providers.md`, Providers).
+- **Result**: the summary names the TTS provider that ran (`tts: heygen`). A line that fails is printed as `⚠ line <id>: …` and omitted, and the run still succeeds; when every voice line fails the run exits 1 without running music or sound effects.
+- If BGM took the generate path (`bgm_pending: true`), run `audio/scripts/wait-bgm.mjs` before final render. It writes `bgm_status.json`; music already in place (retrieved) is `ready` at once.
 
 Single-shot helpers: `audio/scripts/heygen-tts.mjs` (one voice file). Transcription / background removal / captions use the `hyperframes` CLI (`transcribe`, `remove-background`), see the per-topic guides in `audio/references/` (`tts.md`, `bgm.md`, `sfx.md`, `transcribe.md`, `remove-background.md`, `captions/`).
 
