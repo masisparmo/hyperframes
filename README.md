@@ -56,6 +56,7 @@ Gemini TTS (`gemini-3.8-flash-tts`) is the default, Bahasa Indonesia included.
 ### Good to know
 
 - **What leaves your computer:** the script's words go to Google for the voiceover, unless you record your own. YouTube links go to Gemini, and a video's sound only after you agree.
+- **AI plan quota:** how much is left is shown at the start, before the render and at the end. The first time, you are asked for permission, because it reads your AI app's sign-in on your computer and asks only that provider. Works with Claude Code, Codex and Grok sign-ins; elsewhere it may show as unknown.
 - **YouTube** gives AI notes, not a transcript. Check numbers and quotes.
 - **TikTok and Reels links** cannot be read. Save the video from the app, when its owner allows it, and attach the file.
 - **Eight styles take longer** and look a little different from the gallery, because they are built by hand: stick-figure, kartun-3d, map-route, breakdown, low-poly, dunia-balok, vektor-antariksa, pohon-garis.
@@ -174,6 +175,7 @@ Gemini TTS (`gemini-3.8-flash-tts`) menjadi suara utama, termasuk untuk bahasa I
 ### Yang perlu diketahui
 
 - **Data yang dikirim keluar:** kalimat naskah dikirim ke Google untuk VO, kecuali Anda merekam sendiri. Tautan YouTube dikirim ke Gemini, sedangkan suara video hanya setelah Anda setuju.
+- **Kuota AI:** sisa kuota ditampilkan di awal, sebelum render, dan di akhir. Pertama kali Anda dimintai izin, karena pengecekan ini membaca data login aplikasi AI di komputer Anda dan hanya bertanya ke penyedianya. Berlaku untuk login Claude Code, Codex, dan Grok; di aplikasi lain kuotanya mungkin tidak terbaca.
 - **YouTube** menghasilkan catatan AI, bukan transkrip. Periksa angka dan kutipannya.
 - **Tautan TikTok dan Reels** tidak bisa dibaca. Simpan videonya lewat aplikasi, kalau pemiliknya mengizinkan, lalu lampirkan filenya.
 - **Delapan style lebih lama dibuat** dan sedikit berbeda dari galeri karena dibangun khusus: stick-figure, kartun-3d, map-route, breakdown, low-poly, dunia-balok, vektor-antariksa, pohon-garis.

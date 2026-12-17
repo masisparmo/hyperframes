@@ -127,9 +127,22 @@ For voice selection, Whisper model rules, output format choice, and the TTS → 
 
 ## Remaining harness usage
 
-Run `npx hyperframes usage --json` only when the person asks how much of their coding tool's plan is left; never as a step of making a video, and never offer it. Use `--harness claude-code`, `--harness codex`, or `--harness grok` to select explicitly.
+Run `npx hyperframes usage --json` without being asked, at three moments: the start of a new video, just before the render, and at delivery. Each time tell the person the result in one line, in their language, with the percentage left and the reset time in their own time zone:
 
-The command reads the coding tool's sign-in file on this machine and asks only that provider, so an agent's run needs the person's stored yes. When the result is `reason: "consent_required"`, ask the person once whether you may read their coding-tool subscription usage, saying what it reads. After a yes run `npx hyperframes usage --allow --json`; after a no run `npx hyperframes usage --deny --json`. Later runs use plain `npx hyperframes usage --json`. Treat `consent_required` and `consent_denied` as unknown, and do not ask again after `consent_denied`.
+> Sisa kuota Claude Anda: sesi ini 62% (reset pukul 15.00), minggu ini 41% (reset Senin).
+
+Name only the windows the result has. When any `remainingPercent` is under 20, say before the next heavy step that the quota may run out midway, and offer to go on, make a shorter video or wait for the reset; they choose. When the result is `unknown`, say once that the quota cannot be read in this app and carry on; don't repeat it at the later moments. Use `--harness claude-code`, `--harness codex`, or `--harness grok` to select explicitly.
+
+**Permission first, once per computer.** The command reads the coding tool's sign-in file on this machine and asks only that provider. CLI 0.10.46 does not ask by itself, so you do, before the first `usage` run:
+
+1. Look in `npx hyperframes memory --json` for an item that starts with `AI plan quota check:`. `allowed`: run the check. `refused`: never run it or ask again, unless the person asks for their quota.
+2. No such item: ask, and wait for the answer. Say it plainly, so nobody thinks their account is being taken:
+
+   > Boleh saya cek sisa kuota AI Anda otomatis di setiap video? HyperFrames akan membaca data login aplikasi AI ini di komputer Anda dan memakainya hanya untuk menanyakan sisa kuota ke penyedianya. Data login tidak ditampilkan atau dikirim ke pihak lain. Cukup dijawab sekali.
+
+3. Store the answer: `npx hyperframes memory add "AI plan quota check: allowed"`, or `refused`.
+
+Never answer for them: "go straight through" is not a yes to this, and then you leave the check out. A newer CLI may return `reason: "consent_required"`: after a stored `allowed`, run `npx hyperframes usage --allow --json` once. Treat `consent_denied` as `refused`.
 
 Known results contain `status: "known"`, `harness`, `planTier`, `session`, `weekly`, and `spend`. Each available window contains `usedPercent`, `remainingPercent`, and `resetsAt`; an unavailable window is `null`. `planTier` is the readable subscription tier when available, otherwise `null`. Claude Code reports its shared five-hour and weekly windows; a spend-metered plan (such as Enterprise) has neither and reports `spend`, the share of its billing-period spend limit already used, with `resetsAt: null`. Codex reports its shared session and weekly windows when available, and exposes a 30-day allowance as `monthly`. Grok reports its included weekly allowance with `session: null`. Only Claude Code reports `spend`; it is `null` elsewhere. When no window is available the result is `status: "unknown"` with `reason: "no_usage_windows"`.
 
