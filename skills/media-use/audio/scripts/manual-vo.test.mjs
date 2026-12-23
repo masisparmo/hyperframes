@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { assign, compare, guide, similarity, splitPoints, take } from "./manual-vo.mjs";
+import { assign, compare, edgesOf, guide, joinPauses, similarity, splitPoints, take } from "./manual-vo.mjs";
 
 const request = {
   voice: "Charon",
@@ -106,4 +106,29 @@ test("compare tells a match, a wrong take and a scene that could not be checked 
   assert.deepEqual(c.scenes.map((x) => x.status), ["ok", "listen", "not checked"]);
   assert.equal(c.ok, false);
   assert.equal(similarity([], []), 1);
+});
+
+// Pauses and scene times measured in a real 16-scene take (Gemini 3.8 Flash TTS, one file, "<short pause>" between scenes).
+// fails without the fix: scenes 15 and 16 were cut in the middle of scene 16.
+const GAPS = [[1.32, 2.03], [5.48, 5.88], [6.52, 6.77], [8.4, 10.15], [12.17, 12.98], [13.9, 14.42], [15.71, 16.52], [19.95, 21.63], [23.66, 23.96], [24.76, 25.1], [26.7, 27.05], [29.04, 30.03], [30.17, 30.64], [32.16, 32.72], [34.46, 34.87], [36.76, 37.98], [39.94, 40.21], [40.21, 40.69], [43.35, 43.61], [44.5, 44.98], [47.08, 48.32], [48.35, 48.85], [49.93, 50.22], [51.12, 51.65], [55.13, 56.19], [56.4, 57.01], [58.04, 58.31], [59.71, 60.31], [64.26, 65.27], [65.4, 65.96], [69.43, 69.99], [73.74, 74.86], [74.86, 75.12], [75.23, 75.57], [76.57, 76.84], [79.25, 79.91], [80.95, 81.19], [82.72, 83.5], [83.69, 84.26], [85.96, 86.29], [86.29, 86.7], [89.28, 89.88], [92.41, 93.66], [93.83, 94.34], [94.82, 95.18], [96.2, 96.47], [96.47, 96.84], [99.57, 100.06], [101.73, 102.7], [102.7, 103.23], [104.89, 105.13], [109.94, 110.89], [111.03, 111.6], [113.69, 114.26], [116.07, 116.47], [117.93, 118.88], [119.04, 119.72], [121.51, 121.9], [122.45, 122.97], [124.68, 125.71], [127.99, 128.54], [131.41, 132.02], [132.98, 133.4], [134.63, 135.12], [136.29, 136.92], [137.57, 137.96], [140.03, 140.83]];
+const SPOKEN = [[0, 8.4], [10.15, 19.95], [21.63, 29.04], [30.64, 36.76], [37.98, 47.08], [48.85, 55.13], [57.01, 64.26], [65.96, 73.74], [75.57, 82.72], [84.26, 92.41], [94.34, 101.73], [103.23, 109.94], [111.6, 117.93], [119.72, 124.68], [125.71, 131.41], [133.4, 143.1]];
+const LETTERS = [106, 125, 102, 83, 100, 92, 98, 112, 100, 109, 89, 112, 100, 85, 82, 96];
+
+test("a real 16-scene recording is cut between the right scenes, without the breaths the pause tags left", () => {
+  const gaps = GAPS.map(([from, to]) => ({ from, to }));
+  const cuts = splitPoints(gaps, LETTERS, 143.12);
+  const edges = edgesOf(cuts, LETTERS.map(() => "Kalimat pembuka yang biasa."), 143.12);
+  edges.forEach((e, i) => {
+    assert.ok(e.from <= SPOKEN[i][0] + 0.03 && e.to >= SPOKEN[i][1] - 0.03, `scene ${i + 1} is whole`);
+    if (i < 15) assert.ok(e.to <= SPOKEN[i + 1][0], `scene ${i + 1} stops before the next`);
+  });
+  assert.ok(edges[3].from > 30.17, "the breath at 30.03-30.17 s belongs to no scene");
+});
+
+test("a breath is dropped, a one-word opener of the same length is kept", () => {
+  const gaps = [{ from: 4, to: 5 }, { from: 5.2, to: 5.6 }];
+  assert.equal(joinPauses(gaps).length, 1);
+  const cuts = splitPoints(gaps, [40, 40], 10);
+  assert.ok(edgesOf(cuts, ["Satu dua tiga.", "Lalu datang ahli."], 10)[1].from > 5.2);
+  assert.ok(edgesOf(cuts, ["Satu dua tiga.", "Ya. Itu benar."], 10)[1].from < 5);
 });

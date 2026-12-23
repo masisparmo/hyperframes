@@ -8,7 +8,11 @@ The script is approved and `audio_request.json` is written from it (`gemini-tts.
 
 Choose **three speakers** that fit the film and differ from each other, best first. Suggestions: explainer Charon, Sulafat, Iapetus · promo Puck, Laomedeia, Fenrir · story Sulafat, Algieba, Vindemiatrix · news Rasalgethi, Kore, Schedar · advice Achird, Gacrux, Achernar · children Leda, Puck, Aoede. The rest are listed in the script.
 
-Ask one thing, with your recommendation: **one file per scene** (default: fits the animation, one bad scene is redone alone) or **one file for everything** (quicker, steadier tone, best for up to about 5 scenes or 60 seconds).
+Ask one thing, with your recommendation: **one file per scene** (default: fits the animation, one bad scene is redone alone) or **one file for everything** (one download, steadier tone; tried with 16 scenes and 2:23 minutes. One misread word means redoing that scene as its own file).
+
+**In the person's own browser.** When you have browser tools for their Chrome and they ask you to make the voice, open the page, set the speaker and the style, paste the text and run it yourself. Use one file. You cannot hear it: they listen, and they download and attach the file.
+
+**A second voice.** A character who speaks (a caller, a customer) is another person, never the narrator's voice: **Add speech block** gives Speaker 2 with its own voice and style. Put the character's line in the last block, cut the file yourself, and move the line to its place. A caller gets `highpass=f=380,lowpass=f=3000` in FFmpeg.
 
 ```bash
 node <SKILL_DIR>/audio/scripts/manual-vo.mjs guide --voices Charon,Sulafat,Achird --project .   # add --full for one file
@@ -43,6 +47,16 @@ node <SKILL_DIR>/audio/scripts/manual-vo.mjs compare --project .
 
 - `ok`: go on. From here everything is as with a key: the scenes follow `audio_meta.json`.
 - `listen`: show the script line beside what was heard, and ask: redo that scene, or keep the spoken version and change `SCRIPT.md` and the captions to match. Transcription mishears names and numbers, so a small difference may be fine.
-- `not checked`: there was no transcript (Whisper missing or blocked). Ask the person to confirm the words, and time captions per sentence from the pauses, not per word. Say that this timing is an estimate.
+- `not checked`: there was no transcript (Whisper missing or blocked). Run the fallback below first. Still none: ask the person to confirm the words, and time captions per sentence from the pauses, not per word. Say that this timing is an estimate.
+
+**Whisper's address is blocked** (`huggingface.co`): the same model also comes from the sherpa-onnx release on GitHub. Say it is a 640 MB download, once, then:
+
+```bash
+pip install sherpa-onnx soundfile numpy
+python3 <SKILL_DIR>/audio/scripts/transcribe-fallback.py --project . --lang id
+node <SKILL_DIR>/audio/scripts/manual-vo.mjs compare --project .
+```
+
+Its phrase times are measured, its word times are estimates (`words_from: "phrase-estimate"`): group captions by phrase. It writes numbers as digits and mishears foreign names, so `listen` is common there: read the two lines, and treat only a missing, extra or different sentence as a mistake. A scene whose words start or end with its neighbour's was cut in the wrong place: cut it at the pause between the right words.
 
 A scene redone later: `take` again with all files, the new one in its place.

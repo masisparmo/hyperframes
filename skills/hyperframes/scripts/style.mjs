@@ -43,6 +43,7 @@ const typeText = (t) =>
     `${t.description} Cocok bila materi berisi: ${t.fits}`,
     ...t.structure.map((p) => `- ${p.part} (${p.share}): ${p.content}`),
     ...(t.structure.length ? [] : ["- hook (0-3 dtk), alur dari pengguna, penutup (5-8 dtk)"]),
+    "Hook dan ajakan (CTA) ditulis menurut references/hook-cta.md: dua pilihan masing-masing, ajakan yang bisa dilakukan, bukan kalimat penutup.",
     `Style yang disarankan: ${t.styles.map((n) => `${catalog.styles.find((s) => s.name === n).no} ${n}`).join(", ") || "pilih dari daftar"}`,
   ].join("\n");
 

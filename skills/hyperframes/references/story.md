@@ -60,6 +60,8 @@ A pitch where all three are plain cuts between scenes has not tried the forms. B
 
 ## 3. The hook
 
+For a film met in a feed, and for its call to action: `hook-cta.md`.
+
 The first two seconds are the densest of the film, and frame 0 is the thumbnail: never black, never a logo alone. Open on the feature working on something recognisable, a real moment that creates the need, a question with the input inside it, a sentence whose last word becomes the picture, or the bug itself. Then let the old way fail on screen (the wait, the wall of text, the wrong result) before the product brings relief; the proof is often the same shot improved in front of the viewer. Typing into a prompt box as the opener, with nothing else on screen, is the tell of a generated film; as a story step a few seconds in, it is fine.
 
 ## 4. Beats

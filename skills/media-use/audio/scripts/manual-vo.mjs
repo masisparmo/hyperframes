@@ -63,7 +63,7 @@ export function guide({ request, lines }, { full = false, voices = [] } = {}) {
     "## 1. Buka dan atur",
     [
       "1. Buka https://aistudio.google.com/generate-speech dan masuk dengan akun Google.",
-      "2. Pilih **Create new dialog** (dialog baru), dengan **satu** pembicara saja.",
+      "2. Pilih **Create new dialog** (dialog baru), dengan **satu** pembicara saja, kecuali naskahnya memang punya tokoh lain.",
       `3. Di **Run settings**, pilih model **${request.tts_model === "gemini-3.8-flash-lite-tts" ? "Gemini 3.8 Flash-Lite TTS" : "Gemini 3.8 Flash TTS"}**.`,
       "Letak tombol bisa sedikit berbeda kalau Google mengubah tampilannya.",
     ].join("\n"),
@@ -76,7 +76,7 @@ export function guide({ request, lines }, { full = false, voices = [] } = {}) {
     "## 5. Dengarkan, unduh, upload",
     [
       "1. Klik **Run**, lalu dengarkan. Ulangi kalau ada kata yang salah baca atau nadanya kurang pas.",
-      "2. Klik ikon unduh di pemutar. File harus **.wav**; jangan diubah ke MP3 atau direkam dari layar.",
+      "2. Klik ikon unduh di pemutar. File harus **.wav**; jangan diubah ke MP3 atau direkam dari layar. Tidak terlihat? Cek daftar unduhan browser (Ctrl + J).",
       full
         ? "3. Upload file `vo-lengkap.wav` ke chat ini."
         : `3. Beri nama sesuai petunjuk di atas, lalu upload semua file .wav (${lines.length} file) ke chat ini.`,
@@ -109,24 +109,67 @@ function inspect(path) {
   };
 }
 
-// Which pauses separate the scenes: near where the word count expects them, and long rather than short.
-export function splitPoints(gaps, words, seconds) {
-  const need = words.length - 1;
+// A "<short pause>" tag can come out as a breath of 0.1-0.2 s inside a long silence. The two halves are one pause.
+const BREATH = 0.25;
+const WEIGHT = 0.8;
+export function joinPauses(gaps) {
+  const out = [];
+  for (const g of gaps) {
+    const last = out.at(-1);
+    if (last && g.from - last.to <= BREATH && last.parts.at(-1).to - last.parts.at(-1).from >= 0.6 && g.to - g.from >= 0.3) {
+      last.parts.push(g);
+      last.to = g.to;
+    } else out.push({ from: g.from, to: g.to, parts: [g] });
+  }
+  return out;
+}
+
+// Which pauses separate the scenes. Each scene is judged by its own length, so a slow scene early on does not
+// push every later cut off its place, and a long pause is preferred to a short one.
+export function splitPoints(gaps, sizes, seconds) {
+  const need = sizes.length - 1;
   if (!need) return [];
-  if (gaps.length < need) return null;
-  const total = words.reduce((a, b) => a + b, 0);
-  let sum = 0;
-  const expected = words.slice(0, -1).map((w) => ((sum += w) / total) * seconds);
-  const cost = (g, k) => Math.abs((g.from + g.to) / 2 - expected[k]) / seconds * 10 - Math.min(g.to - g.from, 1.5);
-  let best = gaps.map((g) => ({ c: cost(g, 0), path: [g] }));
+  const pauses = joinPauses(gaps);
+  if (pauses.length < need) return null;
+  const total = sizes.reduce((a, b) => a + b, 0);
+  const quiet = (from, to) => gaps.reduce((a, g) => a + Math.max(0, Math.min(to, g.to) - Math.max(from, g.from)), 0);
+  const rate = Math.max(0.1, seconds - quiet(0, seconds)) / total;
+  // Speech only: pauses inside a scene say nothing about how much text it holds.
+  const misfit = (from, to, k) => {
+    const want = sizes[k] * rate;
+    return (Math.abs(to - from - quiet(from, to) - want) / (want + 1)) * WEIGHT;
+  };
+  const gain = (g) => Math.min(g.to - g.from, 1.8);
+  let best = pauses.map((g) => ({ c: misfit(0, g.from, 0) - gain(g), path: [g] }));
   for (let k = 1; k < need; k++)
-    best = gaps.map((g, i) => {
-      let from = null;
-      for (let j = 0; j < i; j++) if (best[j] && (!from || best[j].c < from.c)) from = best[j];
-      return from && { c: from.c + cost(g, k), path: [...from.path, g] };
+    best = pauses.map((g, i) => {
+      let win = null;
+      for (let j = 0; j < i; j++) {
+        if (!best[j]) continue;
+        const c = best[j].c + misfit(pauses[j].to, g.from, k) - gain(g);
+        if (!win || c < win.c) win = { c, from: best[j] };
+      }
+      return win && { c: win.c, path: [...win.from.path, g] };
     });
-  const win = best.filter(Boolean).sort((a, b) => a.c - b.c)[0];
-  return win ? win.path.map((g) => (g.from + g.to) / 2) : null;
+  const win = best
+    .map((b, i) => b && { c: b.c + misfit(pauses[i].to, seconds, need), path: b.path })
+    .filter(Boolean)
+    .sort((a, b) => a.c - b.c)[0];
+  return win ? win.path : null;
+}
+
+// Where one scene stops and the next starts. A lone breath between them belongs to neither, unless the next
+// scene opens with a word that short ("Ya."): then it is kept.
+export function edgesOf(cuts, texts, seconds) {
+  const mid = (g) => (g.from + g.to) / 2;
+  const edges = texts.map(() => ({ from: 0, to: seconds }));
+  cuts.forEach((g, i) => {
+    const opener = /^\s*([\p{L}\p{N}]+)\s*[.,!?…:;]/u.exec(spoken(texts[i + 1]))?.[1] ?? "";
+    const keep = opener && opener.length <= 4;
+    edges[i].to = mid(g.parts[0]);
+    edges[i + 1].from = mid(keep ? g.parts[0] : g.parts.at(-1));
+  });
+  return edges;
 }
 
 export function assign(args, total) {
@@ -160,14 +203,20 @@ export function take(project, args) {
   if (map.has("full")) {
     const src = resolve(map.get("full"));
     const info = inspect(src);
-    const cuts = splitPoints(info.gaps, lines.map((l) => count(spoken(l.text))), info.seconds);
+    const letters = (t) => spoken(t).replace(/[^\p{L}\p{N}]/gu, "").length;
+    const cuts = splitPoints(info.gaps, lines.map((l) => letters(l.text)), info.seconds);
     if (!cuts) throw new Error(`Only ${info.gaps.length} pauses were found for ${lines.length} scenes. Ask for one file per scene instead.`);
-    const edges = [0, ...cuts, info.seconds];
+    const edges = edgesOf(cuts, lines.map((l) => l.text), info.seconds);
     lines.forEach((l, i) => {
       const rel = `assets/vo-manual/adegan-${pad(i + 1)}.wav`;
-      const r = spawnSync("ffmpeg", ["-y", "-v", "error", "-nostdin", "-f", "wav", "-i", src, "-ss", String(edges[i]), "-to", String(edges[i + 1]), join(project, rel)], { encoding: "utf8" });
+      const r = spawnSync("ffmpeg", ["-y", "-v", "error", "-nostdin", "-f", "wav", "-i", src, "-ss", String(edges[i].from), "-to", String(edges[i].to), join(project, rel)], { encoding: "utf8" });
       if (r.status !== 0) throw new Error(`Could not cut scene ${i + 1}: ${r.stderr}`);
-      out.push({ line: l, rel, seconds: edges[i + 1] - edges[i] });
+      out.push({ line: l, rel, seconds: edges[i].to - edges[i].from });
+    });
+    const rates = out.map((o) => o.seconds / letters(o.line.text));
+    const middle = [...rates].sort((a, b) => a - b)[Math.floor(rates.length / 2)];
+    rates.forEach((x, i) => {
+      if (out.length > 3 && (x > middle * 1.45 || x < middle / 1.45)) warnings.push(`Scene ${i + 1}: its length does not fit its text. The cut beside it may be in the wrong place: check its words.`);
     });
     warnings.push("Cut from one recording at its pauses: run compare, and listen to every join.");
   } else {

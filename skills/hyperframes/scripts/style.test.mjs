@@ -26,6 +26,7 @@ test("styles are found by number, name and gallery name; a shared name asks", ()
   assert.deepEqual(findStyles("kinetic-typography").map((s) => s.no), [5, 34]);
   assert.match(run(["kinetic-typography"]), /ask which one/);
   assert.equal(findType("promo").no, 7);
+  assert.match(run(["--type", "sains pop"]), /hook-cta\.md/);
   assert.throws(() => run(["tidak-ada"]), /--list/);
   assert.throws(() => run([]), /usage/);
 });

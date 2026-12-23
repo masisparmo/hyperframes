@@ -22,6 +22,7 @@ Pesan utama: <the one thing to remember>
 ```
 
 - The order and shares of the scenes come from the video type: `node "<SKILLS>/hyperframes/scripts/style.mjs" --type <name>` (`style-catalog.md`).
+- Row 1 is the **HOOK** and the last row the **CTA**, both written by `hook-cta.md`: show two of each to choose from. A film nobody meets in a feed (a class, a report) can do without.
 - The VO column holds the exact words the voice will read and nothing else: no directions, with numbers, abbreviations and foreign names spelled the way they should sound.
 - Time it from the word count, about 2.2 words a second (`film.md`), and call it an estimate; the real take sets the final timing.
 - **Sumber** holds the fact numbers from `SOURCE.md` that the row relies on (`F1, F3`), or `–` for a row that claims nothing. Drop the column when the video has no source.
@@ -30,7 +31,7 @@ Pesan utama: <the one thing to remember>
 
 ## Stop
 
-Show the whole script in your reply, not only a link to the file, and ask once: approve it, or say what to change. Then end the turn. Until they approve: no voice, no music or other paid media, no scenes, no animation.
+Read the first and last rows once more against `hook-cta.md`. Show the whole script in your reply, not only a link to the file, and ask once: approve it, or say what to change. Then end the turn. Until they approve: no voice, no music or other paid media, no scenes, no animation.
 
 - **Approval** is the person's own clear yes to this script ("setuju", "oke lanjut", "approve"). Picking a storyline is not approval of a script that was not written yet; nor is silence, or a question.
 - **Notes:** change only what they named, show the changed rows, and stop again.

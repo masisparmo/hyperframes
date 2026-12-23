@@ -27,7 +27,7 @@ Most explainable lines are one of a few shapes, and each has its own picture: a 
 
 - Every claim, value and step traces to the source; a number the source did not give is left out or marked illustrative. One data module drives every figure so the numbers agree with each other.
 - Check the science or the logic of each step before animating it; a beautiful wrong diagram is worse than none.
-- End on the one idea in one line. No brand end card unless asked.
+- End on the one idea in one line, then, in a feed, one call to action (`../hook-cta.md`). No brand end card unless asked.
 
 ## Tells for this type
 

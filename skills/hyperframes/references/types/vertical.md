@@ -9,7 +9,7 @@ The app draws over the frame. On 1080×1920 every word and the product stay insi
 ## The first second
 
 - Frame 0 is the thumbnail and the hook: a face, the result, or one bold line already on screen. Never black, never a logo.
-- The viewer decides in about a second whether to stay: the change or the question arrives in the first beat.
+- The viewer decides in about a second whether to stay: the change or the question arrives in the first beat. What makes a hook, and the call to action at the end: `../hook-cta.md`.
 - Many viewers watch muted: speech is captioned, and the picture carries the hook without sound.
 
 ## Layout

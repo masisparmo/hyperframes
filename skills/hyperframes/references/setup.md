@@ -26,4 +26,4 @@ It copies GSAP, three.js, d3 and other versioned npm libraries into `assets/vend
 
 ## In a cloud session
 
-Node.js, FFmpeg and Chrome are normally there. Websites may be blocked: Gemini needs `generativelanguage.googleapis.com` allowed, Whisper's model needs `huggingface.co` and the addresses it redirects to. The person allows them in claude.ai under Settings → Capabilities (a paid plan). Say which address is blocked; do not look for a way around it.
+Node.js, FFmpeg and Chrome are normally there. Websites may be blocked: Gemini needs `generativelanguage.googleapis.com` allowed, Whisper's model needs `huggingface.co` and the addresses it redirects to (without it: `/media-use`, `audio/references/manual-vo.md`, "Whisper's address is blocked"). The person allows them in claude.ai under Settings → Capabilities (a paid plan). Say which address is blocked; do not look for a way around it.
