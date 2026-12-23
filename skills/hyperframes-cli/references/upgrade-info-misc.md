@@ -133,16 +133,16 @@ Run `npx hyperframes usage --json` without being asked, at three moments: the st
 
 Name only the windows the result has. When any `remainingPercent` is under 20, say before the next heavy step that the quota may run out midway, and offer to go on, make a shorter video or wait for the reset; they choose. When the result is `unknown`, say once that the quota cannot be read in this app and carry on; don't repeat it at the later moments. Use `--harness claude-code`, `--harness codex`, or `--harness grok` to select explicitly.
 
-**Permission first, once per computer.** The command reads the coding tool's sign-in file on this machine and asks only that provider. CLI 0.10.46 does not ask by itself, so you do, before the first `usage` run:
+**Permission first, once per computer.** The command reads the coding tool's sign-in file on this machine and asks only that provider. The CLI keeps its own yes or no and answers `reason: "consent_required"` until it has one, so ask before the first `usage` run:
 
 1. Look in `npx hyperframes memory --json` for an item that starts with `AI plan quota check:`. `allowed`: run the check. `refused`: never run it or ask again, unless the person asks for their quota.
 2. No such item: ask, and wait for the answer. Say it plainly, so nobody thinks their account is being taken:
 
    > Boleh saya cek sisa kuota AI Anda otomatis di setiap video? HyperFrames akan membaca data login aplikasi AI ini di komputer Anda dan memakainya hanya untuk menanyakan sisa kuota ke penyedianya. Data login tidak ditampilkan atau dikirim ke pihak lain. Cukup dijawab sekali.
 
-3. Store the answer: `npx hyperframes memory add "AI plan quota check: allowed"`, or `refused`.
+3. Store the answer in both places. Yes: `npx hyperframes memory add "AI plan quota check: allowed"`, then `npx hyperframes usage --allow --json`, which also returns the first result. No: the same `memory add` with `refused`, then `npx hyperframes usage --deny --json`. Later runs use plain `npx hyperframes usage --json`.
 
-Never answer for them: "go straight through" is not a yes to this, and then you leave the check out. A newer CLI may return `reason: "consent_required"`: after a stored `allowed`, run `npx hyperframes usage --allow --json` once. Treat `consent_denied` as `refused`.
+Never answer for them: "go straight through" is not a yes to this, and then you leave the check out. When `consent_required` comes back although memory says `allowed` (a yes given before CLI 0.10.49), run `npx hyperframes usage --allow --json` once without asking again. Treat `consent_denied` as `refused`.
 
 Known results contain `status: "known"`, `harness`, `planTier`, `session`, `weekly`, and `spend`. Each available window contains `usedPercent`, `remainingPercent`, and `resetsAt`; an unavailable window is `null`. `planTier` is the readable subscription tier when available, otherwise `null`. Claude Code reports its shared five-hour and weekly windows; a spend-metered plan (such as Enterprise) has neither and reports `spend`, the share of its billing-period spend limit already used, with `resetsAt: null`. Codex reports its shared session and weekly windows when available, and exposes a 30-day allowance as `monthly`. Grok reports its included weekly allowance with `session: null`. Only Claude Code reports `spend`; it is `null` elsewhere. When no window is available the result is `status: "unknown"` with `reason: "no_usage_windows"`.
 
