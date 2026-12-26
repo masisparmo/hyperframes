@@ -35,7 +35,7 @@ A reference video or a gallery sample being 9:16 does not settle it: those show 
 
 **Length.** When they leave it to you: 20 to 35 s vertical, 45 to 90 s for YouTube. An app's own upload limit changes over time and by account: look it up or leave it out, never quote it from memory.
 
-Write the choice into the header of `SCRIPT.md` (`Tujuan`, `Format`), so it is approved with the script. No voiceover: put it in the concept message and in `SPEC.md` OUTPUT.
+Write the choice into the header of `SCRIPT.md` (`Tujuan`, `Format`), so it is approved with the script.
 
 ## Two shapes of one video
 

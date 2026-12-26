@@ -2,7 +2,7 @@
 
 The default voiceover. Two ways to the same result: **with an API key**, below, or **by hand in Google AI Studio** when there is no key ([manual-vo.md](manual-vo.md)).
 
-Order: approved `SCRIPT.md` (`../../../hyperframes/references/script-approval.md`) → `audio_request.json` → voice → `audio_meta.json` → scenes timed to it.
+Order: approved `SCRIPT.md` with its speaker and style (`../../../hyperframes/references/script-approval.md`) → approved design stills → `audio_request.json` → voice → `audio_meta.json` → scenes timed to it.
 
 ## No key?
 
@@ -80,7 +80,7 @@ not native TTS timestamps. Do not distribute words evenly across a clip.
   `gemini-3.1-flash-tts-preview`, `gemini-2.5-pro-preview-tts`, and
   `gemini-2.5-flash-preview-tts`. Use these exact Developer API IDs; Cloud TTS
   aliases such as `gemini-2.5-flash-tts` are not accepted.
-- **Voice:** `Kore` by default; pass another prebuilt voice or an existing custom
+- **Voice:** the speaker approved in `SCRIPT.md`; `Kore` only when the person asked for no stops and nothing fits better. Pass another prebuilt voice or an existing custom
   voice ID for 3.8. Older models require prebuilt voices. Creating or replicating
   voices is outside this helper.
 - **Delivery:** Put directions in `style`, not in spoken `text`. Each line can
@@ -93,6 +93,8 @@ not native TTS timestamps. Do not distribute words evenly across a clip.
 - **Timing:** This adapter requests no native word timestamps. It uses the
   existing transcription pass. `lang` selects transcription language; Gemini
   infers speech language from the text.
+
+A run that stopped partway or lost some lines: voice only the missing ones (`../../../hyperframes/references/checkpoint.md`).
 
 An API error is reported as a failed line; an explicitly chosen Gemini voice
 never silently falls back to another provider. Check the engine's anomalies

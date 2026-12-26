@@ -15,7 +15,17 @@ Format yang ditunjukkan:
 | --- | --- | --- |
 | 1 (sekitar 6 dtk) | apa yang tergambar, urut | "teks persis" |
 
-Di bawahnya: jumlah kata, perkiraan durasi, sumber fakta. Akhiri dengan: "Setuju, atau ada yang diubah?"
+Di bawahnya: jumlah kata, perkiraan durasi, sumber fakta. Lalu konsep VO:
+
+| Pilihan | Pembicara | Karakter |
+| --- | --- | --- |
+| 1 (disarankan) | dari daftar "Suara yang cocok" di bawah | |
+| 2 | | |
+| 3 | | |
+
+Style suara: suasana, tempo, dan nada dalam satu baris. Cara baca: nama, angka, atau kata asing yang rawan salah ucap.
+
+Akhiri dengan: "Setuju dengan pembicara 1, pilih yang lain, atau ada yang diubah?"
 
 ## Panduan VO (tulis lengkap, isi bagian dalam kurung siku)
 
@@ -23,7 +33,7 @@ Di bawahnya: jumlah kata, perkiraan durasi, sumber fakta. Akhiri dengan: "Setuju
 > 1. Buka https://aistudio.google.com/generate-speech dan masuk dengan akun Google.
 > 2. Pilih **Create new dialog**, dengan **satu** pembicara.
 > 3. Di **Run settings**, pilih model **Gemini 3.8 Flash TTS**.
-> 4. Di **Speaker 1**, pilih suara: [suara 1, disarankan], [suara 2], atau [suara 3], masing-masing dengan karakternya. Dengarkan contohnya dulu.
+> 4. Di **Speaker 1**, pilih suara: [pembicara yang sudah dipilih], dengan [dua lainnya] sebagai cadangan, masing-masing dengan karakternya. Dengarkan contohnya dulu.
 > 5. Tempel di kolom **Style**: [blok kode berisi suasana, tempo, dan nada dalam satu baris]
 > 6. Tempel di kolom teks: [blok kode berisi seluruh VO; di antara dua adegan beri satu baris `<short pause>`]
 > 7. Klik **Run**, dengarkan, dan ulangi bila ada yang salah baca.

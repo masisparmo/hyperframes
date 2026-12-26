@@ -1,6 +1,6 @@
 ---
 name: hyperframes
-description: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays, and for any "style-gallery no. 24" style request. Holds the render contract, the work loop and what each kind of video needs.
+description: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays, and for any "style-gallery no. 24" style request or a video to continue from a CEKPOIN.md. Holds the render contract, the work loop and what each kind of video needs.
 ---
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](references/plugin-installation.md)).
@@ -46,6 +46,7 @@ Studio edits the tags you write.
 
 - First, `npx hyperframes memory --json`: the person's standing preferences, kept unless this request differs. When they state one ("always", "never", "from now on"), run `npx hyperframes memory add "<their words>"` and say so.
 - Before design work on a new or resumed project: `npx hyperframes doctor --json`. Only render needs FFmpeg and FFprobe; if either is not `ok`, pass its hint to the person now, not at the render.
+- **Checkpoint:** save `CEKPOIN.md` at every stage and after every scene, and hand it over at every stop, so another account can go on when the quota ends. A project with a `CEKPOIN.md`, or a request to continue from one: resume first, never start over (`references/checkpoint.md`).
 - An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
 - **First video in a session:** the setup check (`references/setup.md`), so a missing FFmpeg shows up now and not at the render.
 - **Plan quota, on your own initiative:** run `npx hyperframes usage --json` at the start of a new video, before the render and at delivery, and tell the person in one line what is left of their AI plan and when it resets. The first time on a computer, ask permission before running it: wording, and where the answer is kept, in `/hyperframes-cli` → `references/upgrade-info-misc.md` (Remaining harness usage). Unknown or refused: carry on; a missing quota never holds up a video.
@@ -53,8 +54,8 @@ Studio edits the tags you write.
 - **The look:** with no brand, `DESIGN.md` or reference video, offer three styles from the catalogue of 51 with the gallery link, together with the storylines (`references/style-catalog.md`). A style named or numbered by the person ("style-gallery no. 24 (papercut)") is looked up there.
 - **A video as reference** (a file or a link): settle whether it is a style guide, a source of content, or both, then `references/video-reference.md`: `STYLE.md` for style, `SOURCE.md` for content. Style means its grammar on the person's own topic, never a copy.
 - **Made from a source** (an article or link, PDF, Word, PowerPoint, Excel, text, Markdown, a YouTube video; one or several): read all of it first and write `SOURCE.md` (`references/sources.md`), before the concept. Never plan from the title, a search snippet or memory.
-- A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then, with a voiceover, the script stop below. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
-- **Any video with a voiceover, short ones included:** write the full script to `SCRIPT.md`, show it, and stop until the person approves it, before any voice, scene or animation (`references/script-approval.md`). Only their clear "go straight through" skips this stop; asking for the file does not.
+- A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then the script stop below. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
+- **Any new video, short ones and ones without a voiceover included:** write the full script to `SCRIPT.md`, with the voice plan (how it is made, three speakers, style), show it, and stop until the person approves it, before any voice, scene or animation (`references/script-approval.md`). Then show two or three stills of the design and stop once more (`references/design-approval.md`). Only their clear "go straight through" skips these stops; asking for the file does not.
 - Scenes in place: `node <SKILLS>/hyperframes/scripts/local-libs.mjs <dir>` copies GSAP and other CDN libraries into the project, so the render needs no internet.
 - After your last edit: `npx hyperframes check --json`; fix every error, weigh every warning. A film: `npx hyperframes snapshot --review` and `references/review.md`, ending in `REVIEW.md`. A small edit: snapshot what you changed (`--at`, `--range`, `--composition`) and look before you reply.
 - Render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass; otherwise stop at the preview and wait.
@@ -87,7 +88,9 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | Character, mascot, story short | `references/types/character.md` |
 | A real place or map; a website, PR or script; kinetic type | `references/film.md` |
 | An article, PDF, Office file, text or YouTube video as the source | `references/sources.md` |
-| Any voiceover: script and approval | `references/script-approval.md` |
+| The script, the voice plan and their approval (every new video) | `references/script-approval.md` |
+| The design stills and their approval | `references/design-approval.md` |
+| Saving progress; continuing in another chat, account or app | `references/checkpoint.md` |
 | The opening and the closing of a film for a feed (required with a script) | `references/hook-cta.md` |
 | Captions; cards over a talking head | `references/captions.md`; `references/overlays.md` |
 | Motion: eases, titles, cuts, punch-ins, speed, holds | `references/motion.md` |

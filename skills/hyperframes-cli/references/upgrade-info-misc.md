@@ -131,7 +131,7 @@ Run `npx hyperframes usage --json` without being asked, at three moments: the st
 
 > Sisa kuota Claude Anda: sesi ini 62% (reset pukul 15.00), minggu ini 41% (reset Senin).
 
-Name only the windows the result has. When any `remainingPercent` is under 20, say before the next heavy step that the quota may run out midway, and offer to go on, make a shorter video or wait for the reset; they choose. When the result is `unknown`, say once that the quota cannot be read in this app and carry on; don't repeat it at the later moments. Use `--harness claude-code`, `--harness codex`, or `--harness grok` to select explicitly.
+Name only the windows the result has. When any `remainingPercent` is under 20, save the checkpoint (`../../hyperframes/references/checkpoint.md`), then say before the next heavy step that the quota may run out midway and the video can go on from it in another account, and offer to go on, make a shorter video or wait for the reset; they choose. When the result is `unknown`, say once that the quota cannot be read in this app and carry on; don't repeat it at the later moments. Use `--harness claude-code`, `--harness codex`, or `--harness grok` to select explicitly.
 
 **Permission first, once per computer.** The command reads the coding tool's sign-in file on this machine and asks only that provider. The CLI keeps its own yes or no and answers `reason: "consent_required"` until it has one, so ask before the first `usage` run:
 

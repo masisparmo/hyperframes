@@ -6,7 +6,7 @@ For a person without a Gemini API key. You write a guide they can copy from; the
 
 The script is approved and `audio_request.json` is written from it (`gemini-tts.md`): one line per scene, `lang`, and a short `style`. A style names mood, pace and tone in a few words ("Warm, friendly, medium pace, light smile"). It holds no age, gender, accent or "keep the same voice": those come from the speaker.
 
-Choose **three speakers** that fit the film and differ from each other, best first. Suggestions: explainer Charon, Sulafat, Iapetus · promo Puck, Laomedeia, Fenrir · story Sulafat, Algieba, Vindemiatrix · news Rasalgethi, Kore, Schedar · advice Achird, Gacrux, Achernar · children Leda, Puck, Aoede. The rest are listed in the script.
+The speaker and the style were picked with the script (`SCRIPT.md`, Konsep VO): name that speaker first in `--voices`, the other two after it as spares. Not picked yet: choose **three speakers** that fit the film and differ from each other, best first. Suggestions: explainer Charon, Sulafat, Iapetus · promo Puck, Laomedeia, Fenrir · story Sulafat, Algieba, Vindemiatrix · news Rasalgethi, Kore, Schedar · advice Achird, Gacrux, Achernar · children Leda, Puck, Aoede. The rest are listed in the script.
 
 Ask one thing, with your recommendation: **one file per scene** (default: fits the animation, one bad scene is redone alone) or **one file for everything** (one download, steadier tone; tried with 16 scenes and 2:23 minutes. One misread word means redoing that scene as its own file).
 

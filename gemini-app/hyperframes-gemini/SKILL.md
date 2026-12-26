@@ -23,12 +23,33 @@ Jawab dalam bahasa pengguna, singkat, kecuali panduan VO yang harus lengkap.
    Style: pengguna bisa melihat contoh di http://styleanimasi.isparmo.com lalu menyebut nomornya. Belum punya pilihan: tawarkan tiga dari `references/styles.md`, tiap satu dengan nomor, nama, dan satu kalimat.
 2. **Sumber.** Bila ada artikel, dokumen, atau video, baca seluruhnya dulu dan catat faktanya. Angka, kutipan, dan klaim hanya dari sumber itu atau dari pengguna. Tidak ada sumber: cari sumber tepercaya dan sebutkan. Jangan mengarang angka. Klaim kesehatan, hukum, dan uang ditulis sekuat buktinya saja ("dikaitkan dengan", bukan "menyebabkan").
 3. **Konsep:** tiga alur yang benar-benar berbeda, satu kalimat per alur, beserta saran Anda. **STOP**, tunggu pilihan. Bila pengguna meminta konsep dan naskah sekaligus, lanjutkan ke langkah 4 untuk konsep terbaik.
-4. **Naskah:** tabel Adegan / Visual / VO, dengan teks VO kata demi kata. Ikuti `references/script-and-voice.md`. **STOP**, tunggu persetujuan yang jelas.
+4. **Naskah dan konsep VO:** tabel Adegan / Visual / VO, dengan teks VO kata demi kata, lalu tiga pilihan pembicara dan style suaranya. Ikuti `references/script-and-voice.md`. **STOP**, tunggu persetujuan yang jelas.
 5. **Panduan VO:** tulis lengkap dengan templat di `references/script-and-voice.md`. Jangan hanya memberi teksnya. Pengguna tidak perlu mengirim `.wav` ke chat ini, file itu dimasukkan nanti di `video.html`.
 6. **Animasi:** baca `references/scenes.md` dan resep style yang dipilih, lalu buat `video.html` (di bawah).
 7. **Cara menyimpan MP4:** beri langkah di bagian akhir file ini.
 
 "Langsung saja tanpa persetujuan" menghapus STOP di langkah 3 dan 4.
+
+## Cekpoin
+
+Kuota bisa habis di tengah jalan. Karena itu, di akhir setiap jawaban pada langkah 3 sampai 6, beri satu blok kode berjudul `CEKPOIN.md` yang bisa disalin pengguna, atau sebagai file bila bisa. Satu kalimat pengantar saja: "Simpan ini kalau ingin melanjutkan di chat atau akun lain."
+
+```markdown
+# Cekpoin: <judul>
+Tahap: <3 Konsep | 4 Naskah | 5 Panduan VO | 6 Animasi> (<selesai | menunggu persetujuan>)
+Langkah berikutnya: <satu tindakan yang jelas>
+Tujuan: <platform>, <w> x <h>, ±<n> dtk · Style: no. <n> <nama>
+Konsep: <alur yang dipilih, satu kalimat; sebelum dipilih: ketiganya>
+Pembicara: <nama> · Style suara: <satu baris> · File suara: <sudah | belum>
+Sumber fakta: <daftar singkat>
+
+## Naskah (<DRAFT | DISETUJUI>)
+<tabel naskah lengkap, teks VO persis>
+```
+
+Bagian yang belum ada ditulis "belum". Jangan memasukkan API key atau data pribadi. Setelah `video.html` jadi, minta pengguna menyimpan file itu juga, karena animasinya hanya ada di sana.
+
+Pengguna menempel atau melampirkan cekpoin: sebutkan posisinya dalam dua baris, lalu lanjutkan dari langkah berikutnya. Yang sudah disetujui tidak ditanyakan atau dibuat ulang. Untuk merevisi animasi, minta `video.html`-nya.
 
 ## Membuat video.html
 

@@ -34,11 +34,14 @@ This is a modified, slimmed-down edition of the [HyperFrames skills by HeyGen](h
 | 1. Platform | Sets the size and the safe area for text | Say where it goes and how long |
 | 2. Source | Reads your document, link or video, and lists the facts with their origin | Give it, if you have one |
 | 3. Concept | Three storylines and three styles | **Pick one** |
-| 4. Script | Every scene with the exact spoken words | **Approve or change it** |
-| 5. Voice and animation | Voiceover first, then scenes timed to it | Wait |
-| 6. Preview | The finished video to watch | **Approve it**, then the MP4 is rendered |
+| 4. Script and voice plan | Every scene with the exact words, plus three speakers and a voice style | **Approve or change it** |
+| 5. Design | Two or three still pictures of your video, with its colours and fonts | **Approve or change it** |
+| 6. Voice and animation | Voiceover first, then scenes timed to it | Wait |
+| 7. Preview | The finished video to watch | **Approve it**, then the MP4 is rendered |
 
 Say "go straight through, no approval" to skip the stops.
+
+**Out of quota halfway?** Progress is saved to `CEKPOIN.md` in the project folder at every stage and after every scene. In another chat, account or AI app with this plugin, open the same folder (or attach the checkpoint file) and say **"Continue the video from CEKPOIN.md"**. Approved work is not made again. API keys are never saved in it.
 
 ### What you can do
 
@@ -157,11 +160,14 @@ Repo ini adalah edisi modifikasi yang lebih ramping dari [skill HyperFrames buat
 | 1. Tujuan | Menentukan ukuran dan area aman teks | Sebutkan platform dan durasinya |
 | 2. Sumber | Membaca dokumen, tautan, atau video Anda, lalu mencatat fakta beserta asalnya | Berikan, kalau ada |
 | 3. Konsep | Tiga alur cerita dan tiga style | **Pilih satu** |
-| 4. Naskah | Setiap adegan dengan kalimat persis yang dibacakan | **Setujui atau revisi** |
-| 5. VO dan animasi | Suara dulu, lalu adegan mengikuti suaranya | Tunggu |
-| 6. Preview | Video jadi untuk ditonton | **Setujui**, lalu MP4 dirender |
+| 4. Naskah dan konsep VO | Setiap adegan dengan kalimat persisnya, ditambah tiga pilihan pembicara dan style suara | **Setujui atau revisi** |
+| 5. Desain | Dua atau tiga gambar diam dari video Anda, dengan warna dan font-nya | **Setujui atau revisi** |
+| 6. VO dan animasi | Suara dulu, lalu adegan mengikuti suaranya | Tunggu |
+| 7. Preview | Video jadi untuk ditonton | **Setujui**, lalu MP4 dirender |
 
 Katakan "langsung buat saja, tanpa persetujuan" kalau ingin melewati tahap berhenti.
+
+**Token habis di tengah jalan?** Progres disimpan ke `CEKPOIN.md` di folder proyek pada setiap tahap dan setiap adegan selesai. Di chat, akun, atau aplikasi AI lain yang sudah dipasangi plugin ini, buka folder yang sama (atau lampirkan file cekpoinnya), lalu katakan **"Lanjutkan video dari CEKPOIN.md"**. Yang sudah disetujui tidak dibuat ulang. API key tidak pernah ikut tersimpan.
 
 ### Yang bisa dilakukan
 
@@ -256,7 +262,7 @@ Tersedia 45 dari 51 style: 31 cocok dengan galeri, 14 lebih sederhana, dan enam 
 - **Version:** the number must be the same in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json`. It decides which HyperFrames release is downloaded from npm, so use only a published one. Change it in the two "Current version" lines above as well.
 - **Left out of HeyGen's version on purpose, keep it out when updating:** the community skill `agent-wrapped`, and HeyGen's wording of the plan quota check. Here the check runs at three moments, asks permission once and keeps the answer with `hyperframes memory` (`skills/hyperframes-cli/references/upgrade-info-misc.md`). Take skill text from the release tag (`v0.10.63`), not from HeyGen's `main`, which can describe commands the published engine does not have yet.
 - **Original repository:** everything from before the slimming is on the branch [`arsip-lengkap`](https://github.com/masisparmo/hyperframes/tree/arsip-lengkap).
-- **Where the additions are:** `skills/hyperframes/references` (`output-format`, `sources`, `video-reference`, `style-catalog`, `script-approval`, `hook-cta`, `setup`), `skills/hyperframes/scripts` (`read-source`, `study-video`, `style`, `add-font`, `local-libs`), `skills/hyperframes/assets/style-catalog.json`, and `skills/media-use/audio` (`references/gemini-tts`, `references/manual-vo`, `scripts/manual-vo`, `scripts/transcribe-fallback`).
+- **Where the additions are:** `skills/hyperframes/references` (`output-format`, `sources`, `video-reference`, `style-catalog`, `script-approval`, `design-approval`, `checkpoint`, `hook-cta`, `setup`), `skills/hyperframes/scripts` (`read-source`, `study-video`, `style`, `add-font`, `local-libs`, `checkpoint`), `skills/hyperframes/assets/style-catalog.json`, and `skills/media-use/audio` (`references/gemini-tts`, `references/manual-vo`, `scripts/manual-vo`, `scripts/transcribe-fallback`).
 - **Tests:** `node --test skills/hyperframes/scripts/*.test.mjs skills/media-use/audio/scripts/*.test.mjs`. Two tests in `literal-media-paths.test.mjs` fail here because they compare with source code that only the full repository has.
 
 </details>
